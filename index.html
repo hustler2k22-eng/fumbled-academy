@@ -37,7 +37,7 @@ a.btn,a.btn:link,a.btn:visited,a.btn:hover,a.btn:active,.btn span{color:#0D0D10 
 .btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b89412}
 .btn:focus-visible{outline:3px solid var(--wh);outline-offset:3px}
 .btn.sm{min-height:40px;font-size:15px;padding:0 16px}
-.promo{margin-top:14px;text-align:center}.promo summary{cursor:pointer;color:var(--mut);font-size:14px;text-decoration:underline}.promo form{display:flex;gap:8px;justify-content:center;margin-top:10px}.promo input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--blk2);color:var(--wh);padding:0 12px;font-size:15px;text-transform:uppercase;width:170px}.promo form .btn{flex:0 0 auto}#promoMsg{font-size:14px;min-height:1em;margin-top:8px}#promoMsg.ok{color:#2ECC71}#promoMsg.bad{color:var(--red)}
+.promo{margin-top:14px;text-align:center}.promo .plab{color:var(--mut);font-size:14px;margin:0}.promo form{display:flex;gap:8px;justify-content:center;margin-top:10px}.promo input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--blk2);color:var(--wh);padding:0 12px;font-size:15px;text-transform:uppercase;width:170px}.promo form .btn{flex:0 0 auto}#promoMsg{font-size:14px;min-height:1em;margin-top:8px}#promoMsg.ok{color:#2ECC71}#promoMsg.bad{color:var(--red)}
 .btn.big{min-height:60px;font-size:20px;padding:0 30px}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:22px}
 .head p{color:var(--mut);font-size:16px}
@@ -206,10 +206,10 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
       </div>
       <a class="btn big pay" id="enrollBig" href="#offer">Enroll now for ₹299</a>
       <p class="note">Instant access after payment.</p>
-      <details class="promo"><summary>Have a promo code?</summary>
+      <div class="promo"><p class="plab">Have a promo code?</p>
         <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Enter code" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
         <p id="promoMsg" role="status"></p>
-      </details>
+      </div>
     </div>
   </div>
 </section>
