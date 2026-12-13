@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Faceless video course ₹299</title>
-<meta name="description" content="Make faceless animated YouTube videos and reels in about 5 minutes each. ₹999, now ₹299 for the first 50 buyers.">
+<title>Faceless cartoon video course ₹299 | Fumbled Academy</title>
+<meta name="description" content="Bina chehra dikhaye, bina editing ke animated YouTube videos aur reels banao, ~5 min mein. ₹999 ka course, pehle 50 logon ke liye ₹299.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
@@ -121,6 +121,16 @@ body{padding-bottom:76px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 .was{color:#a7a7b2;font-weight:600;font-size:.6em;text-decoration:line-through;text-decoration-color:#E5483B;text-decoration-thickness:2px;margin-right:.2em}
+.peek{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
+.pv{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+.pv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.pv figcaption{padding:8px 12px;font-size:13px;color:var(--mut)}
+.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pages img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
+.trust{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px;color:#cfcfd8}
+.trust li{padding-left:22px;position:relative;margin:6px 0}.trust li::before{content:"✓";position:absolute;left:0;color:var(--yl);font-weight:900}
+.trust a{color:#cfcfd8}
+@media(max-width:820px){.peek{grid-template-columns:minmax(0,1fr)}.pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 <!-- Meta Pixel -->
 <script>
@@ -136,7 +146,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><b>F</b>Fumbled Academy</a>
-    <a class="btn sm pay" href="#offer">Enroll for ₹299</a>
+    <a class="btn sm pay" href="#offer">₹299 mein join karo</a>
   </div>
 </header>
 
@@ -144,49 +154,64 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 <section class="band">
   <div class="wrap hero">
     <div>
-      <h1>You can make these viral cartoon videos too. In <span class="hl">5 minutes</span>.</h1>
+      <h1>Aise viral cartoon videos tum bhi bana sakte ho. Sirf <span class="hl">5 minute</span> mein.</h1>
       <div class="pills" id="pills"></div>
       <div class="cta-row">
-        <a class="btn big pay" href="#offer">Enroll now</a>
-        <div class="price"><s class="was">₹999</s> <span class="now">₹299</span><small>first 50 buyers only</small></div>
+        <a class="btn big pay" href="#offer">Abhi join karo</a>
+        <div class="price"><s class="was">₹999</s> <span class="now">₹299</span><small>sirf pehle 50 logon ke liye</small></div>
       </div>
       <div class="seatbar">
         <div class="lbl"><span>Early-bird seats</span><b class="seatTxt"></b></div>
         <div class="track"><i class="seatFill"></i></div>
       </div>
     </div>
-    <div><div class="wall" id="wall" aria-label="Faceless animated video thumbnails with view counts"></div><p class="swipe">Swipe to see more →</p></div>
+    <div><div class="wall" id="wall" aria-label="Faceless animated video thumbnails with view counts"></div><p class="swipe">Swipe karo, aur dekho →</p></div>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>One faceless channel. Just 14 videos.</h2><p>No face. No studio. Just cartoons.</p></div>
+    <div class="head"><h2>Ek faceless channel. Sirf 14 videos.</h2><p>Na chehra, na studio. Bas cartoons.</p></div>
     <div class="stats">
       <div class="stat"><b>76.9K</b><span>subscribers</span></div>
-      <div class="stat"><b>14</b><span>videos in total</span></div>
-      <div class="stat"><b>7.2M</b><span>views on one video, in 3 weeks</span></div>
-      <div class="stat"><b>0</b><span>times the creator showed their face</span></div>
+      <div class="stat"><b>14</b><span>total videos</span></div>
+      <div class="stat"><b>7.2M</b><span>views ek video pe, 3 hafte mein</span></div>
+      <div class="stat"><b>0</b><span>baar creator ne chehra dikhaya</span></div>
     </div>
-    <p class="src">Public YouTube stats of @Borninlore (not our channel), 11 Dec 2026. Results not guaranteed.</p>
+    <p class="src">@Borninlore ke public YouTube stats (humara channel nahi), 11 Dec 2026. Results ki guarantee nahi.</p>
   </div>
 </section>
 
 <section class="band" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>Reels I made with this workflow</h2><p>Tap the speaker to hear them.</p></div>
+    <div class="head"><h2>Ye reels maine isi tareeke se banayi hain</h2><p>Awaaz sunne ke liye speaker dabao.</p></div>
     <div class="reels" id="reels"></div>
-    <p class="swipe">Swipe for more reels →</p>
+    <p class="swipe">Aur reels ke liye swipe karo →</p>
   </div>
 </section>
 
 <section class="band yl">
   <div class="wrap">
-    <div class="head"><h2>5 steps. 5 minutes.</h2><p>Every step shown on screen, click by click.</p></div>
+    <div class="head"><h2>5 steps. 5 minute.</h2><p>Har step screen pe dikhaya hai, click by click.</p></div>
     <div class="flow" id="flow"></div>
     <div class="vs" aria-label="Time per video">
-      <div class="row"><span>Normal way</span><div class="bar old">6-8 hours: shoot, edit, voice</div></div>
-      <div class="row"><span>This course</span><div class="bar new">~5 min</div></div>
+      <div class="row"><span>Normal tareeka</span><div class="bar old">6-8 ghante: shoot, edit, voice</div></div>
+      <div class="row"><span>Is course se</span><div class="bar new">~5 min</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="inside">
+  <div class="wrap">
+    <div class="head"><h2>Course ke andar kya hai, khud dekho</h2><p>Ye asli course ka hissa hai: walkthrough video aur PDF guide ke pages.</p></div>
+    <div class="peek">
+      <figure class="pv"><video src="preview/walk.mp4" poster="preview/walk.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on"></button><figcaption>Walkthrough video ka 25 sec ka hissa</figcaption></figure>
+      <div class="pages">
+        <img src="preview/pdf1.webp" alt="PDF guide cover" width="637" height="900" loading="lazy">
+        <img src="preview/pdf2.webp" alt="PDF: kya chahiye aur setup" width="637" height="900" loading="lazy">
+        <img src="preview/pdf3.webp" alt="PDF: script step" width="637" height="900" loading="lazy">
+        <img src="preview/pdf4.webp" alt="PDF: voice aur animate steps" width="637" height="900" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -194,20 +219,20 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 <section class="band" id="offer">
   <div class="wrap offer">
     <div>
-      <h2>₹299 for the first 50. Then it goes back to ₹999.</h2>
+      <h2>Pehle 50 logon ke liye ₹299. Uske baad wapas ₹999.</h2>
       <div class="gets" id="gets"></div>
     </div>
     <div class="ticket">
       <p style="color:var(--mut);font-weight:600">Early-bird price</p>
       <div class="big"><s class="was">₹999</s> ₹299</div>
       <div class="seatbar" style="margin:14px auto 18px">
-        <div class="lbl"><span>Seats left</span><b class="seatTxt"></b></div>
+        <div class="lbl"><span>Seats bachi hain</span><b class="seatTxt"></b></div>
         <div class="track"><i class="seatFill"></i></div>
       </div>
-      <a class="btn big pay" id="enrollBig" href="#offer">Enroll now for ₹299</a>
-      <p class="note">Instant access after payment.</p>
-      <div class="promo"><p class="plab">Have a promo code?</p>
-        <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Enter code" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
+      <a class="btn big pay" id="enrollBig" href="#offer">₹299 mein join karo</a>
+      <ul class="trust"><li>UPI, card ya netbanking se pay karo (Razorpay, 100% secure)</li><li>Payment hote hi screen pe course ka link mil jayega</li><li>Link na mile toh 48 ghante mein paisa wapas (<a href="refund.html">refund policy</a>)</li></ul>
+      <div class="promo"><p class="plab">Promo code hai?</p>
+        <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Code daalo" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
         <p id="promoMsg" role="status"></p>
       </div>
     </div>
@@ -216,7 +241,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 
 <section class="band" style="padding-top:0">
   <div class="wrap faq">
-    <h2 style="margin-bottom:12px">Quick answers</h2>
+    <h2 style="margin-bottom:12px">Aapke sawaal</h2>
     <div id="faqs"></div>
   </div>
 </section>
@@ -225,13 +250,13 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 <footer class="band foot" style="padding-block:22px">
   <div class="wrap">
     <span>© 2026 Fumbled Academy · @IgotFumbled</span>
-    <span>Results vary. No guarantee of views or income.</span>
+    <span>Results alag ho sakte hain. Views ya kamai ki guarantee nahi.</span>
   </div>
 </footer>
 
 <div class="sticky-cta">
-  <div><s class="was">₹999</s> <b>₹299</b> <span style="font-size:13px;color:var(--mut)">first 50 only</span></div>
-  <a class="btn sm pay" href="#offer">Enroll now</a>
+  <div><s class="was">₹999</s> <b>₹299</b> <span style="font-size:13px;color:var(--mut)">pehle 50 ke liye</span></div>
+  <a class="btn sm pay" href="#offer">Join karo</a>
 </div>
 
 <script>
@@ -239,7 +264,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   // ====== edit these 3 ======
   const PAY_LINK = 'https://rzp.io/rzp/fumbled-academy';      // Razorpay / Instamojo / Cosmofeed link
   const TOTAL_SEATS = 50;
-  const SEATS_SOLD = 0;     // update as sales come in
+  const SEATS_SOLD = 30;     // update as sales come in
   // ===========================
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -258,20 +283,21 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   };
   const svg = (k, s = 22, c = '#FFD84A') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${c}" aria-hidden="true">${ic[k]}</svg>`;
 
-  document.getElementById('pills').innerHTML = [['face', 'No face'], ['cut', 'No editing'], ['clock', '5 min per video']]
+  document.getElementById('pills').innerHTML = [['face', 'Chehra nahi'], ['cut', 'Editing nahi'], ['clock', '5 min per video']]
     .map(([k, t]) => `<span class="pill">${svg(k, 20, '#fff')}${esc(t)}</span>`).join('');
 
-  const thumbs = [['b1', '7.2M', 'in 3 weeks', 'What If You Were Born as Ghost?'], ['b2', '2.9M', 'in 4 weeks', 'What If You Were Born as CJ?'], ['b3', '1.7M', 'in 1 month', 'What If You Were Born as Kratos?'], ['b4', '1.5M', 'in 1 month', 'What If You Were Born as Master Chief?']];
+  const thumbs = [['b1', '7.2M', '3 hafte mein', 'What If You Were Born as Ghost?'], ['b2', '2.9M', '4 hafte mein', 'What If You Were Born as CJ?'], ['b3', '1.7M', '1 mahine mein', 'What If You Were Born as Kratos?'], ['b4', '1.5M', '1 mahine mein', 'What If You Were Born as Master Chief?']];
   const card = ([f, v, t, n]) => `<figure class="th"><img src="img/${f}.webp" alt="${esc(n)}" width="960" height="540"><figcaption><span class="badge">${esc(v)} views<small>${esc(t)}</small></span><p>${esc(n)}</p></figcaption></figure>`;
   document.getElementById('wall').innerHTML = thumbs.map(x => card(x)).join('');
 
   const reels = [['alaska', 'Agar aap Russia ke Tsar hote'], ['lottery', 'Agar aap lottery jeet jaate'], ['kodak', 'Kodak ne apna camera chhupaya'], ['yahoo', 'Yahoo ne Google ko 3 baar NA bola']];
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
     `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on">${svg('mute', 22, '#fff')}</button><figcaption>${esc(t)}</figcaption></figure>`).join('');
+  for (const b of document.querySelectorAll('.pv .snd')) b.innerHTML = svg('mute', 22, '#fff');
   for (const b of document.querySelectorAll('.snd')) {
     b.addEventListener('click', () => {
       const v = b.parentElement.querySelector('video');
-      for (const o of document.querySelectorAll('.reel video')) if (o !== v && !o.muted) { o.muted = true; o.parentElement.querySelector('.snd').innerHTML = svg('mute', 22, '#fff'); }
+      for (const o of document.querySelectorAll('.reel video, .pv video')) if (o !== v && !o.muted) { o.muted = true; o.parentElement.querySelector('.snd').innerHTML = svg('mute', 22, '#fff'); }
       v.muted = !v.muted;
       if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
       b.innerHTML = svg(v.muted ? 'mute' : 'snd', 22, '#fff');
@@ -283,20 +309,21 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   document.getElementById('flow').innerHTML = steps.map(([k, h]) =>
     `<div class="st"><div class="ic">${svg(k, 36)}</div><span class="t">~1 min</span><h3>${esc(h)}</h3></div>`).join('');
 
-  const gets = ['Full screen walkthrough', 'Script prompts', 'AI voice setup', 'Animation, no editing', 'Title + thumbnail templates', 'Lifetime access'];
+  const gets = ['Poora screen walkthrough video', 'Step-by-step PDF guide (11 pages)', 'Ready skill file: copy-paste setup', 'AI voice setup (Hinglish)', 'Title + description templates', 'Lifetime access'];
   document.getElementById('gets').innerHTML = gets.map(t => `<div class="get">${svg('ok', 22)}${esc(t)}</div>`).join('');
 
   const faqs = [
-    ['Do I need to show my face?', 'No. Even the voice is AI.'],
-    ['Do I need editing skills?', 'No. Just follow the screen.'],
-    ['Really 5 minutes?', 'Yes, once setup is done. First 2-3 videos take longer.'],
-    ['What do I need?', 'A laptop and internet.'],
-    ['Is income guaranteed?', 'No. You get the skill. Consistency is on you.']
+    ['Chehra dikhana padega?', 'Nahi. Awaaz bhi AI ki hai.'],
+    ['Editing aani chahiye?', 'Nahi. Bas screen pe jo dikh raha hai, wahi follow karo.'],
+    ['Sach mein 5 minute?', 'Haan, setup ke baad. Pehli 2-3 videos mein thoda zyada time lagega.'],
+    ['Kya chahiye?', 'Bas laptop aur internet.'],
+    ['Payment ke baad course kaise milega?', 'Payment hote hi screen pe course ka link aata hai: PDF, skill file aur walkthrough video.'],
+    ['Kamai ki guarantee hai?', 'Nahi. Skill tumhe milegi, consistency tumhari.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
   const left = Math.max(0, TOTAL_SEATS - SEATS_SOLD);
-  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} left` : 'Sold out';
+  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} bachi` : 'Sold out';
   for (const f of document.querySelectorAll('.seatFill')) f.style.width = Math.max(2, left / TOTAL_SEATS * 100) + '%';
 
 
@@ -321,16 +348,16 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     ev.preventDefault();
     const msg = document.getElementById('promoMsg'), code = document.getElementById('promoIn').value.trim().toUpperCase();
     if (!code) return;
-    msg.className = ''; msg.textContent = 'Checking...';
+    msg.className = ''; msg.textContent = 'Check ho raha hai...';
     const r = await tryPromo(code);
-    if (!r) { msg.className = 'bad'; msg.textContent = 'Invalid code'; return; }
+    if (!r) { msg.className = 'bad'; msg.textContent = 'Galat code'; return; }
     PRICE = r.p;
     for (const a of document.querySelectorAll('.pay')) a.href = r.u;
     for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b')) {
       el.innerHTML = el.classList.contains('big') ? '<s class="was">₹299</s> ₹' + r.p : '₹' + r.p;
     }
-    document.getElementById('enrollBig').textContent = 'Enroll now for ₹' + r.p;
-    msg.className = 'ok'; msg.textContent = 'Code applied: ₹' + r.p;
+    document.getElementById('enrollBig').textContent = '₹' + r.p + ' mein join karo';
+    msg.className = 'ok'; msg.textContent = 'Code lag gaya: ₹' + r.p;
   });
   if (PAY_LINK) for (const a of document.querySelectorAll('.pay')) { a.href = PAY_LINK; a.rel = 'noopener'; a.addEventListener('click', () => { if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'}); }); }
 }
