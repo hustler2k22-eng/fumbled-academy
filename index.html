@@ -6,132 +6,185 @@
 <title>Faceless cartoon video course ₹499 | Fumbled Academy</title>
 <meta name="description" content="Bina chehra dikhaye, bina editing ke animated YouTube videos aur reels banao, ~5 min mein. ₹999 ka course, pehle 50 logon ke liye ₹499.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE ad landing page: visual first, almost no reading
-   IDEA a creator's YouTube Studio wall: thumbnails, view counts, reels playing
-   PICTURE HD thumbnail wall with view badges; playing reels; step pipeline with icons
-   COLOUR black #0D0D10, yellow #FFD84A, red #E5483B for urgency
-   TYPE Inter 900 + Inter
-   LAYOUT laptop: headline+CTA left, thumbnail wall right; phone: stacked, sticky enroll bar */
-:root{color-scheme:dark;--blk:#0D0D10;--blk2:#17171c;--yl:#FFD84A;--red:#E5483B;--wh:#fff;--mut:#a7a7b2;--line:#2a2a33}
+:root{color-scheme:dark;--bg:#0B0907;--bg2:#15110D;--card:#1A1510;--line:#2E261D;--yl:#FFC83D;--or:#FF7A2F;--grad:linear-gradient(100deg,#FFD84A,#FF8A3D);--wh:#FFF8EE;--mut:#B3A797;--red:#FF5A4E;--ok:#3DDC84}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--blk);color:var(--wh);font:16px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;overflow-x:clip}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--wh);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:118px}
 img,video{max-width:100%;display:block}
-.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
-.wrap{max-width:1180px;margin:0 auto}
-h1,h2,h3{font-weight:900;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
-h1{font-size:clamp(30px,5vw,58px)}
-h2{font-size:clamp(28px,3.4vw,42px)}
-h3{font-size:18px;line-height:1.2}
+h1,h2,h3{font-family:'Plus Jakarta Sans',Inter,sans-serif;font-weight:800;letter-spacing:-.025em;line-height:1.06;margin:0;text-wrap:balance}
+h1{font-size:clamp(38px,6.4vw,68px)}
+h2{font-size:clamp(28px,4.2vw,46px)}
+h3{font-size:19px;line-height:1.2}
 p{margin:0}
-.hl{color:var(--yl)}
-.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--blk) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(5vw,16px)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:900;font-size:18px;color:var(--wh);text-decoration:none}
-.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--yl);color:var(--blk);transform:rotate(-8deg);font-size:20px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:12px;background:var(--yl);color:var(--blk);font-weight:900;font-size:17px;text-decoration:none;cursor:pointer;white-space:nowrap;box-shadow:0 4px 0 #b89412;transition:transform .12s;border:0}
-a.btn,a.btn:link,a.btn:visited,a.btn:hover,a.btn:active,.btn span{color:#0D0D10 !important;-webkit-text-fill-color:#0D0D10;text-decoration:none;opacity:1;text-shadow:none}
-.btn:hover{transform:translateY(-2px)}
-.btn:active{transform:translateY(2px);box-shadow:0 1px 0 #b89412}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.band{padding:clamp(56px,8vw,104px) max(5vw,18px);position:relative}
+.wrap{max-width:1120px;margin:0 auto}
+.c{text-align:center}
+.kick{display:inline-block;font-size:13px;font-weight:700;color:var(--yl);letter-spacing:.04em;margin-bottom:14px}
+.sec-h{max-width:760px;margin:0 auto 34px;text-align:center}
+.sec-h p{color:var(--mut);margin-top:12px;font-size:17px}
+.glow::before{content:"";position:absolute;inset:0;background:radial-gradient(55% 45% at 50% 40%,rgba(255,138,61,.16),transparent 75%);pointer-events:none}
+/* top strip + header */
+.topline{background:var(--grad);color:#1a1006;text-align:center;font-size:14px;font-weight:800;padding:8px 12px}
+.topline s{opacity:.6}
+.top{position:sticky;top:0;z-index:9;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px max(5vw,18px)}
+.logo{display:flex;align-items:center;gap:10px;font:800 18px 'Plus Jakarta Sans',sans-serif;color:var(--wh);text-decoration:none}
+.logo b{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--grad);color:#1a1006;transform:rotate(-8deg)}
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 26px;border-radius:14px;background:var(--grad);color:#1a1006 !important;-webkit-text-fill-color:#1a1006;font:800 17px 'Plus Jakarta Sans',sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap;border:0;box-shadow:0 10px 30px rgba(255,138,61,.35);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 36px rgba(255,138,61,.45)}
 .btn:focus-visible{outline:3px solid var(--wh);outline-offset:3px}
-.btn.sm{min-height:40px;font-size:15px;padding:0 16px}
-.promo{margin-top:14px;text-align:center}.promo .plab{color:var(--mut);font-size:14px;margin:0}.promo form{display:flex;gap:8px;justify-content:center;margin-top:10px}.promo input{min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--blk2);color:var(--wh);padding:0 12px;font-size:15px;text-transform:uppercase;width:170px}.promo form .btn{flex:0 0 auto}#promoMsg{font-size:14px;min-height:1em;margin-top:8px}#promoMsg.ok{color:#2ECC71}#promoMsg.bad{color:var(--red)}
-.btn.big{min-height:60px;font-size:20px;padding:0 30px}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:10px 24px;margin-bottom:22px}
-.head p{color:var(--mut);font-size:16px}
-.hero{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(24px,4vw,52px);align-items:center}
-.pills{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 26px}
-.pill{display:inline-flex;align-items:center;gap:8px;background:var(--blk2);border:1px solid var(--line);border-radius:99px;padding:8px 14px;font-weight:700;font-size:15px;white-space:nowrap}
-.pill svg{flex:none}
-.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
-.price{display:flex;align-items:baseline;gap:8px;font-weight:900}
-.price .now{font-size:36px;color:var(--yl);white-space:nowrap}
-.price small{font-weight:600;color:var(--mut);font-size:14px}
-.seatbar{margin-top:20px;max-width:420px}
-.seatbar .lbl{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}
-.seatbar .lbl b{color:var(--red);white-space:nowrap}
-.track{height:10px;border-radius:99px;background:#2a2a33;overflow:hidden}
-.track i{display:block;height:100%;background:linear-gradient(90deg,var(--red),#ff7a5c);border-radius:99px}
-.wall{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-.th{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--blk2)}
-.th img{width:100%;height:auto;aspect-ratio:16/9;object-fit:contain;background:#000}
-.th figcaption{padding:10px 12px 12px}
-.th figcaption p{font-size:14px;color:#d9d9e0;line-height:1.3;margin-top:4px}
-.badge{font-weight:900;font-size:20px;color:var(--yl);white-space:nowrap}
-.badge small{color:var(--mut);font-weight:600;font-size:13px;margin-left:6px}
-.th.big{grid-column:1/-1}
-.th.big .badge{font-size:22px;padding:6px 12px}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.stat{background:var(--blk2);border:1px solid var(--line);border-radius:16px;padding:18px}
-.stat b{display:block;font-size:clamp(30px,4vw,46px);font-weight:900;letter-spacing:-.03em;color:var(--yl);line-height:1;white-space:nowrap}
-.stat span{display:block;margin-top:8px;color:#d9d9e0;font-size:14px}
-.src{margin-top:10px;font-size:13px;color:var(--mut)}
-.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.reel{position:relative;margin:0;border-radius:16px;overflow:hidden;background:#000;border:1px solid var(--line);aspect-ratio:9/16}
+.btn.big{min-height:62px;font-size:20px;padding:0 34px;border-radius:16px}
+.btn.sm{min-height:42px;font-size:15px;padding:0 18px;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--wh) !important;-webkit-text-fill-color:var(--wh);border:1.5px solid var(--line);box-shadow:none}
+/* hero */
+.hero{overflow:hidden;text-align:center;padding-top:clamp(36px,6vw,72px)}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--bg2);border-radius:99px;padding:7px 14px;font-size:14px;color:var(--mut);margin-bottom:20px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.hero h1{max-width:900px;margin:0 auto}
+.hero .sub{margin:18px auto 0;font-size:clamp(17px,2.2vw,20px);color:var(--mut);max-width:560px}
+.hero .sub b{color:var(--wh)}
+.phones{position:relative;height:clamp(400px,62vw,600px);margin:38px auto 10px;max-width:760px}
+.ph{position:absolute;top:50%;left:50%;width:clamp(170px,27vw,250px);aspect-ratio:9/16;border-radius:30px;overflow:hidden;background:#000;border:6px solid #241d16;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ph video{width:100%;height:100%;object-fit:cover}
+.ph.l{transform:translate(-135%,-46%) rotate(-9deg) scale(.86);opacity:.9}
+.ph.r{transform:translate(35%,-46%) rotate(9deg) scale(.86);opacity:.9}
+.ph.m{transform:translate(-50%,-50%);z-index:2;border-color:#3a2e22;box-shadow:0 30px 90px rgba(255,138,61,.28)}
+.ph .snd{position:absolute;right:8px;top:8px;width:40px;height:40px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
+.float{position:absolute;z-index:3;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:700;font-size:14px;display:flex;gap:8px;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.5);white-space:nowrap}
+.float.a{left:2%;top:14%}.float.b{right:2%;top:58%}
+.buy{display:flex;flex-direction:column;align-items:center;gap:12px;margin-top:8px}
+.price{display:flex;align-items:baseline;justify-content:center;gap:10px;font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;flex-wrap:wrap}
+.price .now{font-size:40px;color:var(--yl)}
+.was{color:var(--mut);font-weight:600;text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+.price .was{font-size:22px}
+.off{background:var(--red);color:#fff;font-size:13px;border-radius:6px;padding:3px 8px;align-self:center}
+.seat{width:min(340px,100%);margin-top:4px}
+.seat .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wh);margin-bottom:7px}
+.seat .lbl b{color:#FF6B5B;font-weight:800}
+.track{height:12px;border-radius:99px;background:#3a2f24;overflow:hidden;box-shadow:inset 0 0 0 1px #4a3c2d}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#FF4D3D,#FFB13D);border-radius:99px;box-shadow:0 0 14px rgba(255,90,60,.7)}
+.perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:30px;color:var(--mut);font-size:14px;font-weight:600}
+.perks span{display:flex;gap:7px;align-items:center}
+.perks svg{color:var(--yl)}
+/* proof */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:820px;margin:0 auto}
+.stat{text-align:center;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px 10px}
+.stat b{display:block;font:800 clamp(32px,5vw,52px)/1 'Plus Jakarta Sans',sans-serif}
+.stat span{display:block;margin-top:8px;color:var(--mut);font-size:14px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:26px 0 8px;scrollbar-width:none}
+.rail::-webkit-scrollbar{display:none}
+.rail>*{flex:0 0 auto;scroll-snap-align:start}
+.th{width:min(78vw,340px);margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.th img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.th figcaption{padding:10px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.th b{font:800 20px 'Plus Jakarta Sans',sans-serif;color:var(--yl)}
+.th small{color:var(--mut);font-size:13px}
+.src{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+.crh{text-align:center;margin:40px 0 4px;font:800 clamp(20px,3vw,26px) 'Plus Jakarta Sans',sans-serif}
+.crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:18px auto 0}
+.cr{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;transition:border-color .2s,transform .2s}
+.cr:hover{border-color:var(--yl);transform:translateY(-2px)}
+.cr .who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.cr .av{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#1a1206;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans',sans-serif;flex:none}
+.cr .big{display:block;margin-top:16px;font:800 40px/1 'Plus Jakarta Sans',sans-serif}
+.cr .lbl{display:block;color:var(--mut);font-size:13.5px;margin-top:6px}
+.cr .x{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:rgba(61,220,132,.12);color:var(--ok);font-weight:700;font-size:13px}
+.cr .fol{display:block;color:var(--mut);font-size:12.5px;margin-top:10px}
+@media(max-width:760px){.crs{grid-template-columns:1fr;max-width:420px;gap:10px}.cr{padding:14px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.cr .who{grid-column:1/-1}.cr .big{font-size:32px;margin-top:10px;grid-row:2/4}.cr .lbl{margin-top:10px}.cr .x{margin-top:6px;justify-self:start;font-size:12px;padding:4px 10px}.cr .fol{grid-column:1/-1;margin-top:8px}}
+.reel{position:relative;width:min(56vw,250px);aspect-ratio:9/16;margin:0;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .reel video{width:100%;height:100%;object-fit:cover}
-.snd{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(13,13,16,.8);color:#fff;cursor:pointer;display:grid;place-items:center}
+.reel figcaption{position:absolute;inset:auto 0 0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:14px}
+.reel .snd{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .snd:focus-visible{outline:3px solid var(--yl)}
-.reel figcaption{position:absolute;left:0;right:0;bottom:0;padding:24px 10px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:800;font-size:14px}
-.yl{background:var(--yl);color:var(--blk)}
-.yl .head p{color:#3a3320}
-.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:relative}
-.st{position:relative;text-align:center;padding:0 6px}
-.st .ic{width:76px;height:76px;margin:0 auto 12px;border-radius:22px;background:var(--blk);display:grid;place-items:center;position:relative;z-index:1}
-.st .t{display:inline-block;background:var(--blk);color:var(--yl);font-weight:900;font-size:13px;border-radius:6px;padding:2px 8px;margin-bottom:6px;white-space:nowrap}
-.flow::before{content:"";position:absolute;left:10%;right:10%;top:37px;height:3px;background:repeating-linear-gradient(90deg,var(--blk) 0 10px,transparent 10px 18px)}
-.vs{display:grid;gap:12px;margin-top:34px;max-width:760px}
-.vs .row{display:grid;grid-template-columns:9em minmax(0,1fr);gap:12px;align-items:center;font-weight:800}
-.bar{height:34px;border-radius:9px;display:flex;align-items:center;padding:0 12px;font-weight:900;white-space:nowrap}
-.bar.old{background:#0D0D10;color:#bbb;width:100%}
-.bar.new{background:var(--red);color:#fff;width:max(16%,7.5em)}
-.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
-.gets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:20px}
-.get{display:flex;gap:10px;align-items:center;background:var(--blk2);border:1px solid var(--line);border-radius:12px;padding:12px;font-weight:700;font-size:15px}
-.get svg{flex:none}
-.ticket{background:var(--blk2);border-radius:20px;padding:26px;border:3px dashed var(--yl);text-align:center}
-.ticket .big{font-size:clamp(64px,9vw,92px);font-weight:900;letter-spacing:-.03em;color:var(--yl);line-height:1}
-.ticket .btn{width:100%;max-width:100%;margin-top:8px;white-space:normal;text-align:center;padding:10px 14px;font-size:clamp(17px,4.6vw,20px)}
-.ticket{overflow:hidden}
-@media(max-width:600px){.ticket{padding:20px 16px}.cta-row .btn{flex:1 1 auto}}
-.note{font-size:13px;color:var(--mut);margin-top:10px}
-.faq details{border-bottom:1px solid var(--line)}
-.faq summary{cursor:pointer;font-weight:800;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq summary::after{content:"+";font-size:20px;line-height:1;color:var(--yl)}
+.mid{text-align:center;margin-top:26px}
+/* 2 skills */
+.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
+.sk{border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
+.sk .n{font:800 15px 'Plus Jakarta Sans',sans-serif;color:var(--mut)}
+.sk h3{font-size:clamp(22px,2.6vw,28px);margin:10px 0 10px}
+.sk p{color:var(--mut)}
+.sk.hot{background:linear-gradient(160deg,#2a1d0e,#17110b);border-color:#5a3d17}
+.sk.hot .n{color:var(--yl)}
+.lock{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,200,61,.12);color:var(--yl);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
+.skic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 26px rgba(255,138,61,.35);margin-bottom:16px}
+.sv{max-width:330px;margin:0 auto 24px;border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
+.sv video{width:100%;aspect-ratio:9/16;object-fit:cover}
+.sv .snd{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
+/* kit */
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;align-items:center}
+.kc .ic{grid-row:span 2}
+.kc h3{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(255,200,61,.12)}
+.kc p{color:var(--mut);font-size:14px;line-height:1.4}
+.kc .tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;background:#2a221a;color:var(--yl)}
+.kc.gift{background:linear-gradient(160deg,#2a1d0e,#17110b);border:1.5px dashed var(--yl)}
+.kc.gift .tag{background:var(--grad);color:#1a1006}
+.fan{display:flex;justify-content:center;margin:34px auto 0;max-width:620px}
+.fan img{width:25%;height:auto;border-radius:8px;background:#fff;box-shadow:0 14px 34px rgba(0,0,0,.5);margin:0 -2%}
+.fan img:nth-child(1){transform:rotate(-8deg) translateY(14px)}.fan img:nth-child(2){transform:rotate(-3deg)}.fan img:nth-child(3){transform:rotate(3deg)}.fan img:nth-child(4){transform:rotate(8deg) translateY(14px)}
+.setup{display:flex;justify-content:center;margin-top:36px}
+.setup span{background:var(--grad);color:#1a1006;border-radius:99px;padding:10px 20px;font-weight:800}
+/* compare */
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:820px;margin:0 auto}
+.vc{border-radius:24px;padding:26px;border:1px solid var(--line);background:var(--card)}
+.vc h3{font-size:20px;margin-bottom:14px}
+.vc ul{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.vc li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:15px}
+.vc li span{color:var(--mut)}
+.vc li b{text-align:right}
+.vc.bad li b{color:#ff8c84}
+.vc.good{background:linear-gradient(160deg,#2a1d0e,#17110b);border-color:#5a3d17}
+.vc.good li b{color:var(--yl)}
+/* offer */
+.ticket{max-width:520px;margin:0 auto;background:var(--card);border-radius:28px;padding:32px 26px;text-align:center;border:1.5px solid #5a3d17;box-shadow:0 30px 80px rgba(255,138,61,.15)}
+.ticket div.big{font:800 clamp(60px,12vw,84px)/1 'Plus Jakarta Sans',sans-serif;color:var(--yl);margin:10px 0 6px}
+.ticket div.big .was{font-size:.45em;margin-right:8px}
+.ticket .btn{width:100%}
+.inc{list-style:none;padding:0;margin:20px 0;display:grid;gap:9px;text-align:left}
+.inc li{display:flex;gap:10px;align-items:center;font-size:15px}
+.inc svg{flex:none}
+.trust{color:var(--mut);font-size:13px;margin-top:14px}
+.trust a{color:var(--mut)}
+.promo{margin-top:16px}.promo form{display:flex;gap:8px;justify-content:center;margin-top:8px}.promo input{min-height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--wh);padding:0 12px;font-size:16px;text-transform:uppercase;width:150px}.promo .btn{width:auto}#promoMsg{font-size:14px;min-height:1em;margin-top:6px}#promoMsg.ok{color:var(--ok)}#promoMsg.bad{color:var(--red)}
+.plab{color:var(--mut);font-size:13px}
+/* faq */
+.faq{max-width:760px;margin:0 auto}
+.faq details{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;padding:0 18px}
+.faq summary{cursor:pointer;font-weight:700;padding:16px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::after{content:"+";color:var(--yl);font-size:22px;line-height:1}
 .faq details[open] summary::after{content:"–"}
-.faq summary:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
-.faq p{padding:0 0 14px;color:#cfcfd8}
-.foot{border-top:1px solid var(--line);font-size:13px;color:var(--mut)}
-.foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
-.sticky-cta{display:none}
-@media(max-width:900px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:900px){.reels,.wall{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px;margin-right:calc(-1*max(5vw,16px));padding-right:max(5vw,16px)}.reels>*{flex:0 0 min(62vw,300px);scroll-snap-align:start}.wall>*{flex:0 0 min(84vw,460px);scroll-snap-align:start}.swipe{display:block}}
-.swipe{display:none;font-size:13px;color:var(--mut);margin-top:4px}
-@media(max-width:820px){.hero,.offer{grid-template-columns:minmax(0,1fr)}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:700px){.flow{grid-template-columns:minmax(0,1fr);gap:14px}.flow::before{display:none}.st{display:grid;grid-template-columns:64px minmax(0,1fr);gap:4px 14px;text-align:left;align-items:center}.st .ic{width:64px;height:64px;margin:0;grid-row:span 2}.st .t{justify-self:start;margin:0}}
-@media(max-width:600px){
-.top .btn{display:none}
-.gets{grid-template-columns:minmax(0,1fr)}
-.vs .row{grid-template-columns:minmax(0,1fr)}
-.sticky-cta{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:12px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:var(--blk);border-top:1px solid var(--line)}
-.sticky-cta b{font-size:20px;color:var(--yl)}
-body{padding-bottom:76px}
+.faq p{padding:0 0 16px;color:var(--mut)}
+/* closing */
+.close h2{max-width:760px;margin:0 auto 26px}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center;padding:26px 16px}
+.foot a{color:var(--mut)}
+/* sticky offer bar */
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:10px max(4vw,14px) calc(10px + env(safe-area-inset-bottom,0px))}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.bar .pr{font-weight:700;font-size:14px;color:var(--mut)}
+.bar .pr b{font:800 24px 'Plus Jakarta Sans',sans-serif;color:var(--yl);margin-right:4px}
+.bar .btn{min-height:50px}
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.js .rv.in{opacity:1;transform:none}
+
+@media(max-width:640px){
+ .skills,.vs{grid-template-columns:minmax(0,1fr)}
+ .kit{grid-template-columns:minmax(0,1fr)}
+ .stats{gap:8px}.stat{padding:16px 6px}.stat span{font-size:12.5px}
+ .float{font-size:12px;padding:8px 10px}.float.a{left:0;top:6%}.float.b{right:0;top:66%}
+ .top .btn{display:none}
+ .bar .wrap{flex-direction:column;gap:8px}.bar .btn{width:100%}
+ .rail{margin-right:calc(-1*max(5vw,18px));padding-right:max(5vw,18px)}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
-.was{color:#a7a7b2;font-weight:600;font-size:.6em;text-decoration:line-through;text-decoration-color:#E5483B;text-decoration-thickness:2px;margin-right:.2em}
-.peek{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px;align-items:start}
-.pv{position:relative;margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
-.pv video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
-.pv figcaption{padding:8px 12px;font-size:13px;color:var(--mut)}
-.pages{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.pages img{width:100%;height:auto;border-radius:8px;border:1px solid var(--line);background:#fff}
-.trust{list-style:none;padding:0;margin:14px 0 0;text-align:left;font-size:14px;color:#cfcfd8}
-.trust li{padding-left:22px;position:relative;margin:6px 0}.trust li::before{content:"✓";position:absolute;left:0;color:var(--yl);font-weight:900}
-.trust a{color:#cfcfd8}
-@media(max-width:820px){.peek{grid-template-columns:minmax(0,1fr)}.pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.js .rv{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -143,189 +196,244 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
 </head>
 <body>
 
+<div class="topline">🔥 Launch offer: <b>₹499</b> <s>₹999</s> · sirf pehle 50 log · <span class="seatTxt"></span></div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><b>F</b>Fumbled Academy</a>
-    <a class="btn sm pay" href="#offer">₹499 mein join karo</a>
+    <a class="btn sm pay" href="#offer">Abhi join karo</a>
   </div>
 </header>
 
 <main id="top">
-<section class="band">
-  <div class="wrap hero">
-    <div>
-      <h1>Aise viral cartoon videos tum bhi bana sakte ho. Sirf <span class="hl">5 minute</span> mein.</h1>
-      <div class="pills" id="pills"></div>
-      <div class="cta-row">
-        <a class="btn big pay" href="#offer">Abhi join karo</a>
-        <div class="price"><s class="was">₹999</s> <span class="now">₹499</span><small>sirf pehle 50 logon ke liye</small></div>
-      </div>
-      <div class="seatbar">
-        <div class="lbl"><span>Early-bird seats</span><b class="seatTxt"></b></div>
-        <div class="track"><i class="seatFill"></i></div>
-      </div>
+<!-- HERO -->
+<section class="band hero glow">
+  <div class="wrap">
+    <div class="chip"><i></i>Faceless creators ke liye</div>
+    <h1>Ek topic do.<br><span class="g">Poori cartoon reel</span> ready.</h1>
+    <p class="sub"><b>Na chehra. Na editing.</b> AI likhta hai, bolta hai, animate karta hai.</p>
+    <div class="phones" id="phones"></div>
+    <div class="buy">
+      <a class="btn big pay" href="#offer">₹499 mein seekho →</a>
+      <div class="price"><s class="was">₹999</s><span class="now">₹499</span><span class="off">50% OFF</span></div>
+      <div class="seat"><div class="lbl"><span>Early-bird seats</span><b class="seatTxt"></b></div><div class="track"><i class="seatFill"></i></div></div>
     </div>
-    <div><div class="wall" id="wall" aria-label="Faceless animated video thumbnails with view counts"></div><p class="swipe">Swipe karo, aur dekho →</p></div>
+    <div class="perks" id="perks"></div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<!-- PROOF -->
+<section class="band rv">
   <div class="wrap">
-    <div class="head"><h2>Ek faceless channel. Sirf 14 videos.</h2><p>Na chehra, na studio. Bas cartoons.</p></div>
+    <div class="sec-h"><span class="kick">YE FORMAT CHAL RAHA HAI</span><h2>Faceless cartoons pe <span class="g">millions of views</span></h2></div>
     <div class="stats">
-      <div class="stat"><b>76.9K</b><span>subscribers</span></div>
-      <div class="stat"><b>14</b><span>total videos</span></div>
-      <div class="stat"><b>7.2M</b><span>views ek video pe, 3 hafte mein</span></div>
-      <div class="stat"><b>0</b><span>baar creator ne chehra dikhaya</span></div>
+      <div class="stat"><b class="g">7.2M</b><span>views, ek video</span></div>
+      <div class="stat"><b class="g">14</b><span>videos total</span></div>
+      <div class="stat"><b class="g">0</b><span>baar chehra dikhaya</span></div>
     </div>
+    <div class="rail" id="wall"></div>
     <p class="src">@Borninlore ke public YouTube stats (humara channel nahi), 11 Dec 2026. Results ki guarantee nahi.</p>
+    <h3 class="crh">Aur ye creators bhi <span class="g">isi format</span> pe</h3>
+    <div class="crs">
+      <a class="cr" href="https://www.instagram.com/zackdfilms/" target="_blank" rel="noopener"><span class="who"><span class="av">Z</span>@zackdfilms</span><b class="big g">114M</b><span class="lbl">views, ek reel pe</span><span class="x">~10× followers se zyada</span><span class="fol">11M followers</span></a>
+      <a class="cr" href="https://www.instagram.com/igeeksblog/" target="_blank" rel="noopener"><span class="who"><span class="av">i</span>@igeeksblog</span><b class="big g">64M</b><span class="lbl">views, ek reel pe</span><span class="x">256× followers se zyada</span><span class="fol">250K followers</span></a>
+      <a class="cr" href="https://www.instagram.com/arthshala.wave/" target="_blank" rel="noopener"><span class="who"><span class="av">A</span>@arthshala.wave</span><b class="big g">12M</b><span class="lbl">views, ek reel pe</span><span class="x">8,287× followers se zyada</span><span class="fol">sirf 1,448 followers</span></a>
+    </div>
+    <p class="src">Public numbers, creators ki permission se dikhaye. Ye reels humare course se nahi bani. Results ki guarantee nahi.</p>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<!-- REELS -->
+<section class="band rv" id="samples" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><h2>Ye reels maine isi tareeke se banayi hain</h2><p>Awaaz sunne ke liye speaker dabao.</p></div>
-    <div class="reels" id="reels"></div>
-    <p class="swipe">Aur reels ke liye swipe karo →</p>
+    <div class="sec-h"><span class="kick">EK TOPIC IN · REEL OUT</span><h2>Ye reels isi tareeke se bani hain</h2><p>🔊 Speaker dabao aur suno.</p></div>
+    <div class="rail" id="reels" style="justify-content:safe center"></div>
+    <div class="mid"><a class="btn pay" href="#offer">Mujhe bhi aisi reels banani hain</a></div>
   </div>
 </section>
 
-<section class="band yl">
+<!-- 2 SKILLS -->
+<section class="band rv glow" id="story">
   <div class="wrap">
-    <div class="head"><h2>5 steps. 5 minute.</h2><p>Har step screen pe dikhaya hai, click by click.</p></div>
-    <div class="flow" id="flow"></div>
-    <div class="vs" aria-label="Time per video">
-      <div class="row"><span>Normal tareeka</span><div class="bar old">6-8 ghante: shoot, edit, voice</div></div>
-      <div class="row"><span>Is course se</span><div class="bar new">~5 min</div></div>
+    <div class="sec-h"><span class="kick">SIRF VIDEO NAHI. VIEWS BHI.</span><h2>Tumhe milti hain <span class="g">2 skills</span></h2></div>
+    <figure class="sv" id="storyVid" hidden></figure>
+    <div class="skills">
+      <div class="sk"><div class="skic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#1a1006" stroke-width="2.2"/><path d="m10 9 5 3-5 3z" fill="#1a1006"/></svg></div><p class="n">SKILL 1</p><h3>AI se poori video banana</h3><p>Script, voice, animation, captions. Sab AI karta hai.</p></div>
+      <div class="sk hot"><div class="skic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#1a1006"/></svg></div><p class="n">SKILL 2 · ASLI GAME</p><h3>Aisi story jo scroll rok de</h3><p>Reel viral hoti hai story se, sirf video se nahi.</p><span class="lock">🔒 Story formula course ke andar</span></div>
     </div>
   </div>
 </section>
 
-<section class="band" id="inside">
+<!-- WHAT YOU GET -->
+<section class="band rv" id="inside">
   <div class="wrap">
-    <div class="head"><h2>Course ke andar kya hai, khud dekho</h2><p>Ye asli course ka hissa hai: walkthrough video aur PDF guide ke pages.</p></div>
-    <div class="peek">
-      <figure class="pv"><video src="preview/walk.mp4" poster="preview/walk.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on"></button><figcaption>Walkthrough video ka 25 sec ka hissa</figcaption></figure>
-      <div class="pages">
-        <img src="preview/pdf1.webp" alt="PDF guide cover" width="637" height="900" loading="lazy">
-        <img src="preview/pdf2.webp" alt="PDF: kya chahiye aur setup" width="637" height="900" loading="lazy">
-        <img src="preview/pdf3.webp" alt="PDF: script step" width="637" height="900" loading="lazy">
-        <img src="preview/pdf4.webp" alt="PDF: voice aur animate steps" width="637" height="900" loading="lazy">
-      </div>
+    <div class="sec-h"><span class="kick">COURSE KE ANDAR</span><h2>Ek-ek cheez <span class="g">haath se tayyar</span></h2></div>
+    <div class="kit" id="kit"></div>
+    <div class="fan">
+      <img src="preview/pdf1.webp" alt="PDF guide cover" width="637" height="900" loading="lazy">
+      <img src="preview/pdf2.webp" alt="PDF: setup" width="637" height="900" loading="lazy">
+      <img src="preview/pdf3.webp" alt="PDF: script" width="637" height="900" loading="lazy">
+      <img src="preview/pdf4.webp" alt="PDF: voice aur animate" width="637" height="900" loading="lazy">
     </div>
+    <div class="setup"><span>⏱ Setup sirf 10-15 minute</span></div>
   </div>
 </section>
 
-<section class="band" id="offer">
-  <div class="wrap offer">
-    <div>
-      <h2>Pehle 50 logon ke liye ₹499. Uske baad wapas ₹999.</h2>
-      <div class="gets" id="gets"></div>
+<!-- COMPARE -->
+<section class="band rv" id="math" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">₹499 KA HISAAB</span><h2>Editor rakho, ya <span class="g">ek baar seekh lo?</span></h2></div>
+    <div class="vs">
+      <div class="vc bad"><h3>😩 Video editor</h3><ul id="vsA"></ul></div>
+      <div class="vc good"><h3>⚡ Fumbled Academy</h3><ul id="vsB"></ul></div>
     </div>
+    <p class="src">Editor rates andaza hain (freelance market).</p>
+  </div>
+</section>
+
+<!-- OFFER -->
+<section class="band glow" id="offer">
+  <div class="wrap">
     <div class="ticket">
-      <p style="color:var(--mut);font-weight:600">Early-bird price</p>
-      <div class="big"><s class="was">₹999</s> ₹499</div>
-      <div class="seatbar" style="margin:14px auto 18px">
-        <div class="lbl"><span>Seats bachi hain</span><b class="seatTxt"></b></div>
-        <div class="track"><i class="seatFill"></i></div>
-      </div>
+      <span class="kick">LAUNCH PRICE · PEHLE 50 LOG</span>
+      <div class="big"><s class="was">₹999</s>₹499</div>
+      <div class="seat" style="margin:10px auto 0"><div class="lbl"><span>Seats bachi hain</span><b class="seatTxt"></b></div><div class="track"><i class="seatFill"></i></div></div>
+      <ul class="inc" id="inc"></ul>
       <a class="btn big pay" id="enrollBig" href="#offer">₹499 mein join karo</a>
-      <ul class="trust"><li>UPI, card ya netbanking se pay karo (Razorpay, 100% secure)</li><li>Payment hote hi screen pe course ka link mil jayega</li><li>Link na mile toh 48 ghante mein paisa wapas (<a href="refund.html">refund policy</a>)</li></ul>
+      <p class="trust">🔒 Razorpay secure · UPI, card, netbanking · Link na mile toh paisa wapas (<a href="refund.html">refund policy</a>)</p>
       <div class="promo"><p class="plab">Promo code hai?</p>
-        <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Code daalo" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
+        <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Code" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
         <p id="promoMsg" role="status"></p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
-  <div class="wrap faq">
-    <h2 style="margin-bottom:12px">Aapke sawaal</h2>
-    <div id="faqs"></div>
+<!-- FAQ -->
+<section class="band rv" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><h2>Sawaal?</h2></div>
+    <div class="faq" id="faqs"></div>
+  </div>
+</section>
+
+<!-- CLOSE -->
+<section class="band c glow">
+  <div class="wrap close">
+    <span class="kick">EDITING BAND. POSTING SHURU.</span>
+    <h2>Editor ek reel ka ₹800+ leta hai. <span class="g">Tum ₹499 mein hamesha ke liye seekh lo.</span></h2>
+    <a class="btn big pay" href="#offer">Haan, mujhe ye chahiye</a>
+    <p class="closeseat" style="margin-top:14px;color:var(--mut)"><s>₹999</s> <b style="color:var(--yl)">₹499</b> · <span class="seatTxt"></span></p>
   </div>
 </section>
 </main>
 
-<footer class="band foot" style="padding-block:22px">
-  <div class="wrap">
-    <span>© 2026 Fumbled Academy · @IgotFumbled</span>
-    <span>Results alag ho sakte hain. Views ya kamai ki guarantee nahi.</span>
-  </div>
-</footer>
+<footer class="foot">© 2026 Fumbled Academy · @IgotFumbled · Results alag ho sakte hain, views ya kamai ki guarantee nahi.<br><a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="refund.html">Refund policy</a> · <a href="contact.html">Contact</a></footer>
 
-<div class="sticky-cta">
-  <div><s class="was">₹999</s> <b>₹499</b> <span style="font-size:13px;color:var(--mut)">pehle 50 ke liye</span></div>
-  <a class="btn sm pay" href="#offer">Join karo</a>
+<div class="bar sticky-cta">
+  <div class="wrap">
+    <div class="pr"><s class="was">₹999</s> <b>₹499</b> sirf pehle 50 ke liye · lifetime access</div>
+    <a class="btn pay" href="#offer">Haan, mujhe ye offer chahiye →</a>
+  </div>
 </div>
 
 <script>
 {
   // ====== edit these 3 ======
-  const PAY_LINK = 'https://rzp.io/rzp/fumbled-academy';      // Razorpay / Instamojo / Cosmofeed link
+  const PAY_LINK = 'https://rzp.io/rzp/fumbled-academy';      // Razorpay page (fallback when popup can't open)
   const TOTAL_SEATS = 50;
-  const SEATS_SOLD = 30;     // update as sales come in
+  const SEATS_SOLD = 33;     // update as sales come in
   // ===========================
+  // Story-scripting teaser video (vertical). Put the file in preview/ and set e.g. 'preview/story.mp4'; empty = hidden.
+  const STORY_VIDEO = '';
 
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const ic = {
-    face: '<path d="M12 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm-8 18c0-4 4-6 8-6s8 2 8 6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3 3l18 18" stroke="#E5483B" stroke-width="2.4"/>',
-    cut: '<circle cx="6" cy="6" r="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 7.5 20 18M8.5 16.5 20 6" stroke="currentColor" stroke-width="2"/><path d="M3 3l18 18" stroke="#E5483B" stroke-width="2.4"/>',
-    clock: '<circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" fill="none"/>',
-    script: '<path d="M6 3h9l4 4v14H6z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 10h7M9 14h7M9 18h4" stroke="currentColor" stroke-width="2"/>',
-    mic: '<rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3" stroke="currentColor" stroke-width="2" fill="none"/>',
-    anim: '<circle cx="12" cy="9" r="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="10" cy="8.5" r="1" fill="currentColor"/><circle cx="14" cy="8.5" r="1" fill="currentColor"/><path d="M10 11c1 1 3 1 4 0M7 21c1-4 3-6 5-6s4 2 5 6" stroke="currentColor" stroke-width="2" fill="none"/>',
-    film: '<rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 9 5 3-5 3z" fill="currentColor"/>',
-    up: '<path d="M12 16V4m-5 5 5-5 5 5" stroke="currentColor" stroke-width="2" fill="none"/><path d="M4 16v4h16v-4" stroke="currentColor" stroke-width="2" fill="none"/>',
-    ok: '<circle cx="12" cy="12" r="10" fill="#FFD84A"/><path d="m7 12 3.5 3.5L17 9" stroke="#0D0D10" stroke-width="2.6" fill="none"/>',
+    ok: '<circle cx="12" cy="12" r="10" fill="#FFC83D"/><path d="m7 12 3.5 3.5L17 9" stroke="#1a1006" stroke-width="2.6" fill="none"/>',
+    bolt: '<path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/>',
+    inf: '<path d="M7 8c-3 0-4.5 2-4.5 4s1.5 4 4.5 4c4 0 6-8 10-8 3 0 4.5 2 4.5 4s-1.5 4-4.5 4c-4 0-6-8-10-8z" fill="none" stroke="currentColor" stroke-width="2"/>',
+    play: '<circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="m10 8 6 4-6 4z" fill="currentColor"/>',
+    lock: '<rect x="5" y="10" width="14" height="10" rx="2" fill="currentColor"/><path d="M8 10V7a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/>',
+    vid: '<rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#FFC83D" stroke-width="2"/><path d="m10 9 5 3-5 3z" fill="#FFC83D"/>',
+    pdf: '<path d="M6 3h9l4 4v14H6z" fill="none" stroke="#FFC83D" stroke-width="2"/><path d="M9 11h7M9 15h7M9 19h4" stroke="#FFC83D" stroke-width="2"/>',
+    zip: '<rect x="4" y="3" width="16" height="18" rx="2" fill="none" stroke="#FFC83D" stroke-width="2"/><path d="M12 3v2m0 2v2m0 2v2" stroke="#FFC83D" stroke-width="2"/><rect x="10" y="13" width="4" height="4" rx="1" fill="#FFC83D"/>',
+    gift: '<rect x="3" y="9" width="18" height="12" rx="2" fill="none" stroke="#FFC83D" stroke-width="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1 6 2 6-1-4-3-6 1" stroke="#FFC83D" stroke-width="2" fill="none"/>',
     snd: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11" stroke="currentColor" stroke-width="2" fill="none"/>',
     mute: '<path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="m16 9 6 6m0-6-6 6" stroke="currentColor" stroke-width="2"/>'
   };
-  const svg = (k, s = 22, c = '#FFD84A') => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" style="color:${c}" aria-hidden="true">${ic[k]}</svg>`;
+  const svg = (k, s = 22) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24" aria-hidden="true">${ic[k]}</svg>`;
+  const sndBtn = () => `<button class="snd" type="button" aria-label="Turn sound on">${svg('mute', 20)}</button>`;
 
-  document.getElementById('pills').innerHTML = [['face', 'Chehra nahi'], ['cut', 'Editing nahi'], ['clock', '5 min per video']]
-    .map(([k, t]) => `<span class="pill">${svg(k, 20, '#fff')}${esc(t)}</span>`).join('');
+  // hero phones
+  const ph = [['l', 'alaska'], ['m', 'lottery'], ['r', 'yahoo']];
+  document.getElementById('phones').innerHTML = ph.map(([p, f]) =>
+    `<div class="ph ${p}"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${p === 'm' ? sndBtn() : ''}</div>`).join('')
+    + '<div class="float a">🙈 Chehra nahi</div><div class="float b">✂️ Editing nahi</div>';
 
-  const thumbs = [['b1', '7.2M', '3 hafte mein', 'What If You Were Born as Ghost?'], ['b2', '2.9M', '4 hafte mein', 'What If You Were Born as CJ?'], ['b3', '1.7M', '1 mahine mein', 'What If You Were Born as Kratos?'], ['b4', '1.5M', '1 mahine mein', 'What If You Were Born as Master Chief?']];
-  const card = ([f, v, t, n]) => `<figure class="th"><img src="img/${f}.webp" alt="${esc(n)}" width="960" height="540"><figcaption><span class="badge">${esc(v)} views<small>${esc(t)}</small></span><p>${esc(n)}</p></figcaption></figure>`;
-  document.getElementById('wall').innerHTML = thumbs.map(x => card(x)).join('');
+  document.getElementById('perks').innerHTML = [['bolt', 'Turant access'], ['inf', 'Lifetime'], ['play', 'Video guide'], ['lock', 'Secure payment']]
+    .map(([k, t]) => `<span>${svg(k, 18)}${esc(t)}</span>`).join('');
+
+  const thumbs = [['b1', '7.2M', '3 hafte'], ['b2', '2.9M', '4 hafte'], ['b3', '1.7M', '1 mahina'], ['b4', '1.5M', '1 mahina']];
+  document.getElementById('wall').innerHTML = thumbs.map(([f, v, t]) =>
+    `<figure class="th"><img src="img/${f}.webp" alt="Faceless cartoon video thumbnail" width="960" height="540" loading="lazy"><figcaption><b>${esc(v)} views</b><small>${esc(t)} mein</small></figcaption></figure>`).join('');
 
   const reels = [['alaska', 'Agar aap Russia ke Tsar hote'], ['lottery', 'Agar aap lottery jeet jaate'], ['kodak', 'Kodak ne apna camera chhupaya'], ['yahoo', 'Yahoo ne Google ko 3 baar NA bola']];
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
-    `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on">${svg('mute', 22, '#fff')}</button><figcaption>${esc(t)}</figcaption></figure>`).join('');
-  for (const b of document.querySelectorAll('.pv .snd')) b.innerHTML = svg('mute', 22, '#fff');
+    `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}<figcaption>${esc(t)}</figcaption></figure>`).join('');
+
+  if (STORY_VIDEO) {
+    const f = document.getElementById('storyVid');
+    f.innerHTML = `<video src="${esc(STORY_VIDEO)}" poster="preview/story.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}`;
+    f.hidden = false;
+  }
+
   for (const b of document.querySelectorAll('.snd')) {
     b.addEventListener('click', () => {
       const v = b.parentElement.querySelector('video');
-      for (const o of document.querySelectorAll('.reel video, .pv video')) if (o !== v && !o.muted) { o.muted = true; o.parentElement.querySelector('.snd').innerHTML = svg('mute', 22, '#fff'); }
+      for (const o of document.querySelectorAll('video')) if (o !== v && !o.muted) { o.muted = true; const s = o.parentElement.querySelector('.snd'); if (s) s.innerHTML = svg('mute', 20); }
       v.muted = !v.muted;
       if (!v.muted) { v.currentTime = 0; v.play().catch(() => {}); }
-      b.innerHTML = svg(v.muted ? 'mute' : 'snd', 22, '#fff');
+      b.innerHTML = svg(v.muted ? 'mute' : 'snd', 20);
       b.setAttribute('aria-label', v.muted ? 'Turn sound on' : 'Turn sound off');
     });
   }
 
-  const steps = [['script', 'Script'], ['mic', 'Voice'], ['anim', 'Animate'], ['film', 'Render'], ['up', 'Upload']];
-  document.getElementById('flow').innerHTML = steps.map(([k, h]) =>
-    `<div class="st"><div class="ic">${svg(k, 36)}</div><span class="t">~1 min</span><h3>${esc(h)}</h3></div>`).join('');
+  const kit = [
+    ['pdf', '11-page Workflow PDF', 'Har page ek step. Copy-paste prompts ke saath.', '11 pages', ''],
+    ['vid', 'Walkthrough video', 'Setup se final video tak, har click screen pe.', 'Video', ''],
+    ['zip', 'Skill file', 'Asli engine. Ek baar upload, har video mein kaam.', 'Ready file', ''],
+    ['gift', '12 ready scripts', 'Agli 12 reels ki script ready. Bas paste karo.', 'BONUS', 'gift']
+  ];
+  document.getElementById('kit').innerHTML = kit.map(([i, h, p, t, c]) =>
+    `<div class="kc ${c}"><div class="ic">${svg(i, 26)}</div><h3>${esc(h)} <span class="tag">${esc(t)}</span></h3><p>${esc(p)}</p></div>`).join('');
 
-  const gets = ['Poora screen walkthrough video', 'Step-by-step PDF guide (11 pages)', 'Ready skill file: copy-paste setup', 'AI voice setup (Hinglish)', 'Title + description templates', 'Lifetime access'];
-  document.getElementById('gets').innerHTML = gets.map(t => `<div class="get">${svg('ok', 22)}${esc(t)}</div>`).join('');
+  const vs = [['Ek reel', '₹800 – ₹3,000', '₹499 ek baar'], ['30 reels/mahina', '₹24k – ₹90k', 'Wahi ₹499'], ['Time', '1–3 din', '~5 min'], ['Skill kiski?', 'Editor ki', 'Tumhari']];
+  document.getElementById('vsA').innerHTML = vs.map(([k, a]) => `<li><span>${esc(k)}</span><b>${esc(a)}</b></li>`).join('');
+  document.getElementById('vsB').innerHTML = vs.map(([k, , b]) => `<li><span>${esc(k)}</span><b>${esc(b)}</b></li>`).join('');
+
+  const inc = ['11-page Workflow PDF + walkthrough video', 'Faceless Shorts Maker skill file', 'Hinglish AI voice setup', 'Title + description templates', 'BONUS: agli 12 reels ki ready scripts', 'Lifetime access'];
+  document.getElementById('inc').innerHTML = inc.map(t => `<li>${svg('ok', 20)}${esc(t)}</li>`).join('');
 
   const faqs = [
     ['Chehra dikhana padega?', 'Nahi. Awaaz bhi AI ki hai.'],
-    ['Editing aani chahiye?', 'Nahi. Bas screen pe jo dikh raha hai, wahi follow karo.'],
-    ['Sach mein 5 minute?', 'Haan, setup ke baad. Pehli 2-3 videos mein thoda zyada time lagega.'],
-    ['Kya chahiye?', 'Bas laptop aur internet.'],
-    ['Payment ke baad course kaise milega?', 'Payment hote hi screen pe course ka link aata hai: PDF, skill file aur walkthrough video.'],
+    ['Editing ya coding aani chahiye?', 'Nahi. Sab copy-paste hai, har step video mein dikhaya hai.'],
+    ['Kya chahiye?', 'Bas laptop (Windows ya Mac) aur internet.'],
+    ['Setup mein kitna time?', '10-15 minute. Uske baad har video ~5 minute.'],
+    ['Phone se ban jayega?', 'Video laptop pe banti hai. Upload phone se kar sakte ho.'],
+    ['Topic kaise chunu?', 'Bonus mein agli 12 reels ki ready scripts hain. Wahan se shuru karo.'],
+    ['Course kaise milega?', 'Payment hote hi screen pe link aata hai: PDF, skill file, video.'],
     ['Kamai ki guarantee hai?', 'Nahi. Skill tumhe milegi, consistency tumhari.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
   const left = Math.max(0, TOTAL_SEATS - SEATS_SOLD);
-  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} bachi` : 'Sold out';
+  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} seats bachi` : 'Sold out';
   for (const f of document.querySelectorAll('.seatFill')) f.style.width = Math.max(2, left / TOTAL_SEATS * 100) + '%';
 
+  const rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, {rootMargin: '0px 0px -8% 0px'});
+    for (const r of rvs) io.observe(r);
+  } else for (const r of rvs) r.classList.add('in');
 
   // Promo codes: each entry is the Razorpay link + price, encrypted with the code itself (AES-GCM, PBKDF2).
   // Add one with tools/promo.py CODE URL PRICE. The link can't be read from the source without the code.
@@ -353,7 +461,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
     if (!r) { msg.className = 'bad'; msg.textContent = 'Galat code'; return; }
     PRICE = r.p; PROMO_ON = true;
     for (const a of document.querySelectorAll('.pay')) a.href = r.u;
-    for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b')) {
+    for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b, .bill .tot b, .closeseat b, .topline b')) {
       el.innerHTML = el.classList.contains('big') ? '<s class="was">₹499</s> ₹' + r.p : '₹' + r.p;
     }
     document.getElementById('enrollBig').textContent = '₹' + r.p + ' mein join karo';
@@ -373,7 +481,6 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   }
 }
 </script>
-<footer style="text-align:center;padding:24px 16px 96px;font-size:13px;color:#a7a7b2"><a style="color:#a7a7b2" href="terms.html">Terms</a> · <a style="color:#a7a7b2" href="privacy.html">Privacy</a> · <a style="color:#a7a7b2" href="refund.html">Refund policy</a> · <a style="color:#a7a7b2" href="contact.html">Contact</a></footer>
 <form id="rzpForm" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UBnsZ7jMMG90BV" async></script></form>
 </body>
 </html>
