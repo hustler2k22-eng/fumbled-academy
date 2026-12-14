@@ -84,6 +84,17 @@ p{margin:0}
 .th b{font:800 20px 'Plus Jakarta Sans',sans-serif;color:var(--yl)}
 .th small{color:var(--mut);font-size:13px}
 .src{color:var(--mut);font-size:12.5px;text-align:center;margin-top:8px}
+.crh{text-align:center;margin:40px 0 4px;font:800 clamp(20px,3vw,26px) 'Plus Jakarta Sans',sans-serif}
+.crs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:18px auto 0}
+.cr{display:block;text-decoration:none;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 18px;transition:border-color .2s,transform .2s}
+.cr:hover{border-color:var(--yl);transform:translateY(-2px)}
+.cr .who{display:flex;align-items:center;gap:10px;font-weight:700;font-size:15px}
+.cr .av{width:38px;height:38px;border-radius:50%;background:var(--grad);color:#1a1206;display:grid;place-items:center;font:800 16px 'Plus Jakarta Sans',sans-serif;flex:none}
+.cr .big{display:block;margin-top:16px;font:800 40px/1 'Plus Jakarta Sans',sans-serif}
+.cr .lbl{display:block;color:var(--mut);font-size:13.5px;margin-top:6px}
+.cr .x{display:inline-block;margin-top:14px;padding:6px 12px;border-radius:999px;background:rgba(61,220,132,.12);color:var(--ok);font-weight:700;font-size:13px}
+.cr .fol{display:block;color:var(--mut);font-size:12.5px;margin-top:10px}
+@media(max-width:760px){.crs{grid-template-columns:1fr;max-width:420px;gap:10px}.cr{padding:14px 16px;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center}.cr .who{grid-column:1/-1}.cr .big{font-size:32px;margin-top:10px;grid-row:2/4}.cr .lbl{margin-top:10px}.cr .x{margin-top:6px;justify-self:start;font-size:12px;padding:4px 10px}.cr .fol{grid-column:1/-1;margin-top:8px}}
 .reel{position:relative;width:min(56vw,250px);aspect-ratio:9/16;margin:0;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--line)}
 .reel video{width:100%;height:100%;object-fit:cover}
 .reel figcaption{position:absolute;inset:auto 0 0;padding:30px 12px 12px;background:linear-gradient(transparent,rgba(0,0,0,.85));font-weight:700;font-size:14px}
@@ -221,6 +232,13 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     </div>
     <div class="rail" id="wall"></div>
     <p class="src">@Borninlore ke public YouTube stats (humara channel nahi), 11 Dec 2026. Results ki guarantee nahi.</p>
+    <h3 class="crh">Aur ye creators bhi <span class="g">isi format</span> pe</h3>
+    <div class="crs">
+      <a class="cr" href="https://www.instagram.com/zackdfilms/" target="_blank" rel="noopener"><span class="who"><span class="av">Z</span>@zackdfilms</span><b class="big g">114M</b><span class="lbl">views, ek reel pe</span><span class="x">~10× followers se zyada</span><span class="fol">11M followers</span></a>
+      <a class="cr" href="https://www.instagram.com/igeeksblog/" target="_blank" rel="noopener"><span class="who"><span class="av">i</span>@igeeksblog</span><b class="big g">64M</b><span class="lbl">views, ek reel pe</span><span class="x">256× followers se zyada</span><span class="fol">250K followers</span></a>
+      <a class="cr" href="https://www.instagram.com/arthshala.wave/" target="_blank" rel="noopener"><span class="who"><span class="av">A</span>@arthshala.wave</span><b class="big g">12M</b><span class="lbl">views, ek reel pe</span><span class="x">8,287× followers se zyada</span><span class="fol">sirf 1,448 followers</span></a>
+    </div>
+    <p class="src">Public numbers, creators ki permission se dikhaye. Ye reels humare course se nahi bani. Results ki guarantee nahi.</p>
   </div>
 </section>
 
