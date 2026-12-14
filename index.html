@@ -320,14 +320,8 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
       <figure class="pv sv" id="storyVid" hidden></figure>
       <div class="skills">
         <div class="sk"><span class="tag">Skill 1</span><h3>AI se video banana</h3><p>Script, voice, cartoon animation, captions. Bina editing, ~5 minute mein.</p></div>
-        <div class="sk hot"><span class="tag free">Skill 2</span><h3>Story aisi likhna ki log ruk ke dekhein</h3><p>Video banana aasaan hai. Log scroll na karein, ye mushkil hai. Course tumhe wahi story formula sikhata hai jo humari reels mein use hota hai:</p>
-          <ul class="kb">
-            <li><b>Pehle 3 second ka hook:</b> sabse shocking moment se shuru</li>
-            <li><b>"Par ruko..." rewind:</b> taaki viewer end tak ruke</li>
-            <li><b>A ya B decision:</b> jo comments mein bahas shuru karwata hai</li>
-            <li><b>Twist + seekh:</b> aur end mein follow karne ki wajah</li>
-          </ul>
-          <p class="sknote">Upar se agli 12 reels ki ready scripts, isi formula pe.</p>
+        <div class="sk hot"><span class="tag free">Skill 2</span><h3>Aisi story banana ki log scroll karna bhool jaayein</h3><p>Video banana aasaan hai. Reel viral hoti hai <b>story</b> se. Course mein tumhe wo story formula milta hai jo humari reels ke peeche hai: hook kaise likhna hai, viewer ko end tak kaise rokna hai, comments kaise laane hain.</p>
+          <p class="sknote">🔒 Poora formula course ke andar. Saath mein agli 12 reels ki ready scripts.</p>
         </div>
       </div>
     </div>
@@ -517,7 +511,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   const STORY_VIDEO = '';
   if (STORY_VIDEO) {
     const f = document.getElementById('storyVid');
-    f.innerHTML = `<video src="${esc(STORY_VIDEO)}" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on">${svg('mute', 22, '#fff')}</button>`;
+    f.innerHTML = `<video src="${esc(STORY_VIDEO)}" poster="preview/story.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on">${svg('mute', 22, '#fff')}</button>`;
     f.hidden = false;
   }
 
