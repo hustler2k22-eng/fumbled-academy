@@ -63,10 +63,10 @@ p{margin:0}
 .price .was{font-size:22px}
 .off{background:var(--red);color:#fff;font-size:13px;border-radius:6px;padding:3px 8px;align-self:center}
 .seat{width:min(340px,100%);margin-top:4px}
-.seat .lbl{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-bottom:6px}
-.seat .lbl b{color:var(--red)}
-.track{height:8px;border-radius:99px;background:#2a221a;overflow:hidden}
-.track i{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--or));border-radius:99px}
+.seat .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wh);margin-bottom:7px}
+.seat .lbl b{color:#FF6B5B;font-weight:800}
+.track{height:12px;border-radius:99px;background:#3a2f24;overflow:hidden;box-shadow:inset 0 0 0 1px #4a3c2d}
+.track i{display:block;height:100%;background:linear-gradient(90deg,#FF4D3D,#FFB13D);border-radius:99px;box-shadow:0 0 14px rgba(255,90,60,.7)}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:30px;color:var(--mut);font-size:14px;font-weight:600}
 .perks span{display:flex;gap:7px;align-items:center}
 .perks svg{color:var(--yl)}
@@ -99,16 +99,18 @@ p{margin:0}
 .sk.hot{background:linear-gradient(160deg,#2a1d0e,#17110b);border-color:#5a3d17}
 .sk.hot .n{color:var(--yl)}
 .lock{display:inline-flex;align-items:center;gap:8px;margin-top:16px;background:rgba(255,200,61,.12);color:var(--yl);border-radius:10px;padding:8px 12px;font-weight:700;font-size:14px}
-.emoji{font-size:40px;line-height:1}
+.skic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:var(--grad);box-shadow:0 10px 26px rgba(255,138,61,.35);margin-bottom:16px}
 .sv{max-width:330px;margin:0 auto 24px;border-radius:24px;overflow:hidden;border:1px solid var(--line);position:relative}
 .sv video{width:100%;aspect-ratio:9/16;object-fit:cover}
 .sv .snd{position:absolute;right:10px;top:10px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 /* kit */
-.kit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.kc{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;flex-direction:column;gap:10px}
-.kc .ic{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:rgba(255,200,61,.12)}
-.kc p{color:var(--mut);font-size:15px}
-.kc .tag{align-self:flex-start;font-size:12px;font-weight:800;border-radius:6px;padding:3px 8px;background:#2a221a;color:var(--yl)}
+.kit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;max-width:900px;margin:0 auto}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;align-items:center}
+.kc .ic{grid-row:span 2}
+.kc h3{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.kc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:rgba(255,200,61,.12)}
+.kc p{color:var(--mut);font-size:14px;line-height:1.4}
+.kc .tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;background:#2a221a;color:var(--yl)}
 .kc.gift{background:linear-gradient(160deg,#2a1d0e,#17110b);border:1.5px dashed var(--yl)}
 .kc.gift .tag{background:var(--grad);color:#1a1006}
 .fan{display:flex;justify-content:center;margin:34px auto 0;max-width:620px}
@@ -159,7 +161,7 @@ p{margin:0}
 /* reveal */
 .js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
 .js .rv.in{opacity:1;transform:none}
-@media(max-width:900px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
 @media(max-width:640px){
  .skills,.vs{grid-template-columns:minmax(0,1fr)}
  .kit{grid-template-columns:minmax(0,1fr)}
@@ -237,8 +239,8 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     <div class="sec-h"><span class="kick">SIRF VIDEO NAHI. VIEWS BHI.</span><h2>Tumhe milti hain <span class="g">2 skills</span></h2></div>
     <figure class="sv" id="storyVid" hidden></figure>
     <div class="skills">
-      <div class="sk"><div class="emoji">🎬</div><p class="n">SKILL 1</p><h3>AI se poori video banana</h3><p>Script, voice, animation, captions. Sab AI karta hai.</p></div>
-      <div class="sk hot"><div class="emoji">🔥</div><p class="n">SKILL 2 · ASLI GAME</p><h3>Aisi story jo scroll rok de</h3><p>Reel viral hoti hai story se, sirf video se nahi.</p><span class="lock">🔒 Story formula course ke andar</span></div>
+      <div class="sk"><div class="skic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="#1a1006" stroke-width="2.2"/><path d="m10 9 5 3-5 3z" fill="#1a1006"/></svg></div><p class="n">SKILL 1</p><h3>AI se poori video banana</h3><p>Script, voice, animation, captions. Sab AI karta hai.</p></div>
+      <div class="sk hot"><div class="skic"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 4 5 5.5 5 10.5A5 5 0 0 1 7 12.5c0-2 1-3.5 2-4.5 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#1a1006"/></svg></div><p class="n">SKILL 2 · ASLI GAME</p><h3>Aisi story jo scroll rok de</h3><p>Reel viral hoti hai story se, sirf video se nahi.</p><span class="lock">🔒 Story formula course ke andar</span></div>
     </div>
   </div>
 </section>
@@ -321,7 +323,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   // ====== edit these 3 ======
   const PAY_LINK = 'https://rzp.io/rzp/fumbled-academy';      // Razorpay page (fallback when popup can't open)
   const TOTAL_SEATS = 50;
-  const SEATS_SOLD = 30;     // update as sales come in
+  const SEATS_SOLD = 33;     // update as sales come in
   // ===========================
   // Story-scripting teaser video (vertical). Put the file in preview/ and set e.g. 'preview/story.mp4'; empty = hidden.
   const STORY_VIDEO = '';
@@ -384,7 +386,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     ['gift', '12 ready scripts', 'Agli 12 reels ki script ready. Bas paste karo.', 'BONUS', 'gift']
   ];
   document.getElementById('kit').innerHTML = kit.map(([i, h, p, t, c]) =>
-    `<div class="kc ${c}"><div class="ic">${svg(i, 28)}</div><span class="tag">${esc(t)}</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+    `<div class="kc ${c}"><div class="ic">${svg(i, 26)}</div><h3>${esc(h)} <span class="tag">${esc(t)}</span></h3><p>${esc(p)}</p></div>`).join('');
 
   const vs = [['Ek reel', '₹800 – ₹3,000', '₹299 ek baar'], ['30 reels/mahina', '₹24k – ₹90k', 'Wahi ₹299'], ['Time', '1–3 din', '~5 min'], ['Skill kiski?', 'Editor ki', 'Tumhari']];
   document.getElementById('vsA').innerHTML = vs.map(([k, a]) => `<li><span>${esc(k)}</span><b>${esc(a)}</b></li>`).join('');
