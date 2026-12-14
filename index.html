@@ -351,7 +351,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     msg.className = ''; msg.textContent = 'Check ho raha hai...';
     const r = await tryPromo(code);
     if (!r) { msg.className = 'bad'; msg.textContent = 'Galat code'; return; }
-    PRICE = r.p;
+    PRICE = r.p; PROMO_ON = true;
     for (const a of document.querySelectorAll('.pay')) a.href = r.u;
     for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b')) {
       el.innerHTML = el.classList.contains('big') ? '<s class="was">₹299</s> ₹' + r.p : '₹' + r.p;
@@ -359,9 +359,21 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     document.getElementById('enrollBig').textContent = '₹' + r.p + ' mein join karo';
     msg.className = 'ok'; msg.textContent = 'Code lag gaya: ₹' + r.p;
   });
-  if (PAY_LINK) for (const a of document.querySelectorAll('.pay')) { a.href = PAY_LINK; a.rel = 'noopener'; a.addEventListener('click', () => { if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'}); }); }
+  // Pay buttons open the Razorpay popup (Payment Button pl_UBnsZ7jMMG90BV) on this page.
+  // Fallback: the Razorpay payment page, if the popup script hasn't loaded or a promo code is applied.
+  let PROMO_ON = false;
+  const rzpBtn = () => document.querySelector('#rzpForm a.PaymentButton, #rzpForm button');
+  if (PAY_LINK) for (const a of document.querySelectorAll('.pay')) {
+    a.href = PAY_LINK; a.rel = 'noopener';
+    a.addEventListener('click', ev => {
+      if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'});
+      const b = !PROMO_ON && rzpBtn();
+      if (b) { ev.preventDefault(); b.click(); }
+    });
+  }
 }
 </script>
 <footer style="text-align:center;padding:24px 16px 96px;font-size:13px;color:#a7a7b2"><a style="color:#a7a7b2" href="terms.html">Terms</a> · <a style="color:#a7a7b2" href="privacy.html">Privacy</a> · <a style="color:#a7a7b2" href="refund.html">Refund policy</a> · <a style="color:#a7a7b2" href="contact.html">Contact</a></footer>
+<form id="rzpForm" aria-hidden="true" style="position:absolute;left:-9999px;top:0;width:1px;height:1px;overflow:hidden"><script src="https://checkout.razorpay.com/v1/payment-button.js" data-payment_button_id="pl_UBnsZ7jMMG90BV" async></script></form>
 </body>
 </html>
