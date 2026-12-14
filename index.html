@@ -95,6 +95,7 @@ a.btn,a.btn:link,a.btn:visited,a.btn:hover,a.btn:active,.btn span{color:#0D0D10 
 .ticket .big{font-size:clamp(64px,9vw,92px);font-weight:900;letter-spacing:-.03em;color:var(--yl);line-height:1}
 .ticket .btn{width:100%;max-width:100%;margin-top:8px;white-space:normal;text-align:center;padding:10px 14px;font-size:clamp(17px,4.6vw,20px)}
 .ticket{overflow:hidden}
+.ticket .promo .btn{width:auto;margin-top:0;font-size:15px}
 @media(max-width:600px){.ticket{padding:20px 16px}.cta-row .btn{flex:1 1 auto}}
 .note{font-size:13px;color:var(--mut);margin-top:10px}
 .faq details{border-bottom:1px solid var(--line)}
@@ -131,7 +132,74 @@ body{padding-bottom:76px}
 .trust li{padding-left:22px;position:relative;margin:6px 0}.trust li::before{content:"✓";position:absolute;left:0;color:var(--yl);font-weight:900}
 .trust a{color:#cfcfd8}
 @media(max-width:820px){.peek{grid-template-columns:minmax(0,1fr)}.pages{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* v2 flow (reference-style): topline, kicker, perks, modules, bonus, comparison, bill, closing CTA */
+.topline{background:var(--red);color:#fff;text-align:center;font-size:14px;font-weight:700;padding:7px 12px;line-height:1.3}
+.topline s{opacity:.75;font-weight:600}
+.kick{display:inline-block;color:var(--yl);font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
+.kick.dark{color:var(--blk)}
+.sub{margin-top:14px;color:#d9d9e0;font-size:17px;max-width:36em}
+.btn.ghost{background:transparent;color:var(--wh) !important;-webkit-text-fill-color:var(--wh);box-shadow:none;border:2px solid var(--line)}
+a.btn.ghost,a.btn.ghost:link,a.btn.ghost:visited{color:var(--wh) !important;-webkit-text-fill-color:var(--wh)}
+.btn.dark,a.btn.dark:link,a.btn.dark:visited{background:var(--blk);color:var(--yl) !important;-webkit-text-fill-color:var(--yl);box-shadow:0 4px 0 #000}
+.hero .price{margin-top:16px;flex-wrap:wrap}
+.hero .price .was,.bill .tot .was{font-size:18px}
+.off{background:var(--red);color:#fff;font-size:13px;font-weight:900;border-radius:6px;padding:3px 8px;align-self:center}
+.hero .pv{box-shadow:0 20px 60px rgba(255,216,74,.12)}
+.perks-band{padding-block:0}
+.perks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.perk{display:flex;gap:8px;align-items:center;background:var(--blk2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-weight:700;font-size:14px;line-height:1.25}
+.perk svg{flex:none}
+.stats{margin-bottom:16px}
+.wall{grid-template-columns:repeat(4,minmax(0,1fr))}
+.creators{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.creators[hidden]{display:none}
+.cre{display:block;background:var(--blk2);border:1px solid var(--line);border-radius:14px;padding:14px;color:var(--wh);text-decoration:none}
+.cre b{display:block;color:var(--yl);font-size:18px}.cre span{color:var(--mut);font-size:14px}
+.cta-mid{margin-top:22px;text-align:center}
+.mods-wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;align-items:start}
+.mods{list-style:none;margin:0;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--blk2)}
+.mods li{display:grid;grid-template-columns:2.4em minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:14px 16px;border-top:1px solid var(--line)}
+.mods li:first-child{border-top:0}
+.mods .n{font-weight:900;color:var(--mut);font-size:14px;font-variant-numeric:tabular-nums}
+.mods h3{font-size:17px}
+.mods p{grid-column:2/-1;color:#cfcfd8;font-size:14px;line-height:1.4}
+.tag{font-size:12px;font-weight:800;border-radius:6px;padding:2px 8px;background:#2a2a33;color:var(--yl);white-space:nowrap}
+.tag.free{background:var(--yl);color:var(--blk)}
+.vsnote{margin-top:16px;color:var(--mut);font-size:15px;border-left:3px solid var(--yl);padding-left:12px}
+.bonus{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.bon{position:relative;background:var(--blk2);border:2px dashed var(--yl);border-radius:16px;padding:20px}
+.bon .tag{position:absolute;top:-12px;left:16px}
+.bon h3{margin:6px 0 6px;font-size:19px}
+.bon p{color:#cfcfd8;font-size:15px}
+.cmp{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.1fr);border-top:1px solid var(--line)}
+.cr>span{padding:13px 14px;font-size:15px}
+.cr>span:first-child{font-weight:800;color:var(--mut)}
+.cr .us{background:color-mix(in srgb,var(--yl) 10%,var(--blk2));font-weight:800}
+.cr .ed{color:#cfcfd8}
+.ch{border-top:0}
+.ch>span{font-weight:900;font-size:15px;color:var(--wh) !important;background:var(--blk2)}
+.ch .us{background:var(--yl);color:var(--blk) !important}
+.bill{list-style:none;padding:0;margin:20px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.bill li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:12px 16px;border-top:1px solid var(--line);font-weight:700;font-size:15px}
+.bill li:first-child{border-top:0}
+.bill li.tot{background:var(--blk2);font-size:17px}
+.bill li.tot b{color:var(--yl);font-size:22px}
+.bill .ok{display:flex;gap:10px;align-items:center}
+.close{text-align:center}
+.close h2{max-width:22em;margin:0 auto}
+.closeseat{margin-top:14px;font-weight:700}
+.closeseat s{opacity:.6}
+.rv{opacity:1}
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:900px){.perks{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-right:calc(-1*max(5vw,16px));padding-right:max(5vw,16px);padding-bottom:6px}.perk{flex:0 0 auto;white-space:nowrap;scroll-snap-align:start}.creators{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:820px){.mods-wrap{grid-template-columns:minmax(0,1fr)}.bonus{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.cr{grid-template-columns:minmax(0,.9fr) minmax(0,1fr) minmax(0,1fr)}.cr>span{padding:10px 8px;font-size:13px}.ch>span{font-size:13px}.cta-row .btn.ghost{flex:1 1 auto}.sub{font-size:16px}.topline{font-size:13px}}
+@media(prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}}
 </style>
+<script>document.documentElement.classList.add('js')</script>
 <!-- Meta Pixel -->
 <script>
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
@@ -143,6 +211,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 </head>
 <body>
 
+<div class="topline">🔥 Launch offer: pehle 50 logon ke liye <b>₹299</b> <s>₹999</s> · <span class="seatTxt"></span></div>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><b>F</b>Fumbled Academy</a>
@@ -151,76 +220,120 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 </header>
 
 <main id="top">
+<!-- 1. HERO: one-line promise + demo -->
 <section class="band">
   <div class="wrap hero">
     <div>
-      <h1>Aise viral cartoon videos tum bhi bana sakte ho. Sirf <span class="hl">5 minute</span> mein.</h1>
+      <p class="kick">Faceless creators, students aur side-hustlers ke liye</p>
+      <h1>Ek topic likho. <span class="hl">Poori cartoon video</span> AI bana dega. ~5 minute mein.</h1>
+      <p class="sub">Script, Hinglish voiceover, cartoon animation, captions: sab AI karta hai. Tum sirf topic do aur bolo "OK". Na chehra, na editing, na editor ke paise.</p>
       <div class="pills" id="pills"></div>
       <div class="cta-row">
-        <a class="btn big pay" href="#offer">Abhi join karo</a>
-        <div class="price"><s class="was">₹999</s> <span class="now">₹299</span><small>sirf pehle 50 logon ke liye</small></div>
+        <a class="btn big pay" href="#offer">Abhi join karo · ₹299</a>
+        <a class="btn ghost" href="#samples">Sample reels dekho</a>
       </div>
+      <div class="price"><s class="was">₹999</s> <span class="now">₹299</span><span class="off">70% OFF</span><small>sirf pehle 50 logon ke liye</small></div>
       <div class="seatbar">
         <div class="lbl"><span>Early-bird seats</span><b class="seatTxt"></b></div>
         <div class="track"><i class="seatFill"></i></div>
       </div>
     </div>
-    <div><div class="wall" id="wall" aria-label="Faceless animated video thumbnails with view counts"></div><p class="swipe">Swipe karo, aur dekho →</p></div>
+    <div>
+      <figure class="pv"><video src="preview/walk.mp4" poster="preview/walk.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on"></button><figcaption>Course ke walkthrough video ka 25 sec ka hissa</figcaption></figure>
+    </div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<!-- 2. PERKS strip -->
+<section class="band perks-band">
+  <div class="wrap perks" id="perks"></div>
+</section>
+
+<!-- 3. PROOF: format works -->
+<section class="band rv">
   <div class="wrap">
-    <div class="head"><h2>Ek faceless channel. Sirf 14 videos.</h2><p>Na chehra, na studio. Bas cartoons.</p></div>
+    <p class="kick">Ye format chal raha hai</p>
+    <div class="head"><h2>Faceless cartoon videos pe <span class="hl">millions of views</span> aa rahe hain</h2><p>Na chehra, na studio. Bas cartoons.</p></div>
     <div class="stats">
       <div class="stat"><b>76.9K</b><span>subscribers</span></div>
       <div class="stat"><b>14</b><span>total videos</span></div>
       <div class="stat"><b>7.2M</b><span>views ek video pe, 3 hafte mein</span></div>
       <div class="stat"><b>0</b><span>baar creator ne chehra dikhaya</span></div>
     </div>
+    <div class="wall" id="wall" aria-label="Faceless animated video thumbnails with view counts"></div>
+    <p class="swipe">Swipe karo, aur dekho →</p>
     <p class="src">@Borninlore ke public YouTube stats (humara channel nahi), 11 Dec 2026. Results ki guarantee nahi.</p>
+    <div class="creators" id="creators" hidden></div>
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<!-- 4. SAMPLE REELS -->
+<section class="band rv" id="samples">
   <div class="wrap">
+    <p class="kick">Ek topic in · Reel out</p>
     <div class="head"><h2>Ye reels maine isi tareeke se banayi hain</h2><p>Awaaz sunne ke liye speaker dabao.</p></div>
     <div class="reels" id="reels"></div>
     <p class="swipe">Aur reels ke liye swipe karo →</p>
+    <div class="cta-mid"><a class="btn pay" href="#offer">Mujhe bhi aisi reels banani hain →</a></div>
   </div>
 </section>
 
-<section class="band yl">
+<!-- 5. HOW: 5 steps -->
+<section class="band yl rv">
   <div class="wrap">
-    <div class="head"><h2>5 steps. 5 minute.</h2><p>Har step screen pe dikhaya hai, click by click.</p></div>
+    <div class="head"><h2>5 steps. ~5 minute.</h2><p>Har step screen pe dikhaya hai, click by click.</p></div>
     <div class="flow" id="flow"></div>
-    <div class="vs" aria-label="Time per video">
-      <div class="row"><span>Normal tareeka</span><div class="bar old">6-8 ghante: shoot, edit, voice</div></div>
-      <div class="row"><span>Is course se</span><div class="bar new">~5 min</div></div>
-    </div>
   </div>
 </section>
 
-<section class="band" id="inside">
+<!-- 6. WHAT'S INSIDE: modules -->
+<section class="band rv" id="inside">
   <div class="wrap">
-    <div class="head"><h2>Course ke andar kya hai, khud dekho</h2><p>Ye asli course ka hissa hai: walkthrough video aur PDF guide ke pages.</p></div>
-    <div class="peek">
-      <figure class="pv"><video src="preview/walk.mp4" poster="preview/walk.jpg" muted loop playsinline autoplay preload="metadata"></video><button class="snd" type="button" aria-label="Turn sound on"></button><figcaption>Walkthrough video ka 25 sec ka hissa</figcaption></figure>
+    <p class="kick">Course ke andar kya hai?</p>
+    <div class="head"><h2>Viral cartoon video ka poora system. <span class="hl">Aaj se tumhara.</span></h2></div>
+    <div class="mods-wrap">
+      <ol class="mods" id="mods"></ol>
       <div class="pages">
         <img src="preview/pdf1.webp" alt="PDF guide cover" width="637" height="900" loading="lazy">
         <img src="preview/pdf2.webp" alt="PDF: kya chahiye aur setup" width="637" height="900" loading="lazy">
         <img src="preview/pdf3.webp" alt="PDF: script step" width="637" height="900" loading="lazy">
         <img src="preview/pdf4.webp" alt="PDF: voice aur animate steps" width="637" height="900" loading="lazy">
+        <p class="note" style="grid-column:1/-1">Asli PDF guide ke pages</p>
       </div>
     </div>
+    <p class="vsnote">Ye sirf PDF ya prompt list nahi hai. Ready skill file + video + guide: setup karo aur seedha video banao.</p>
   </div>
 </section>
 
+<!-- 7. BONUS stack -->
+<section class="band rv" style="padding-top:0">
+  <div class="wrap">
+    <p class="kick">Free gifts</p>
+    <div class="head"><h2>Course ke saath ye bhi <span class="hl">free</span></h2></div>
+    <div class="bonus" id="bonus"></div>
+  </div>
+</section>
+
+<!-- 8. COMPARISON: editor vs course -->
+<section class="band rv" id="math">
+  <div class="wrap">
+    <p class="kick">₹299 ka hisaab</p>
+    <div class="head"><h2>Editor rakho, ya ek baar seekh lo?</h2></div>
+    <div class="cmp" role="table" aria-label="Video editor vs Fumbled Academy">
+      <div class="cr ch" role="row"><span role="columnheader"></span><span role="columnheader">Video editor</span><span role="columnheader" class="us">Fumbled Academy</span></div>
+      <div id="cmpRows"></div>
+    </div>
+    <p class="src">Editor rates andaza hain (freelance market). AI Awaaz jaise tools ke apne free/paid plan hain.</p>
+  </div>
+</section>
+
+<!-- 9. OFFER / pricing card -->
 <section class="band" id="offer">
   <div class="wrap offer">
     <div>
+      <p class="kick">Launch pricing</p>
       <h2>Pehle 50 logon ke liye ₹299. Uske baad wapas ₹999.</h2>
-      <div class="gets" id="gets"></div>
+      <ul class="bill" id="bill"></ul>
     </div>
     <div class="ticket">
       <p style="color:var(--mut);font-weight:600">Early-bird price</p>
@@ -239,10 +352,23 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   </div>
 </section>
 
-<section class="band" style="padding-top:0">
+<!-- 10. FAQ -->
+<section class="band rv" style="padding-top:0">
   <div class="wrap faq">
     <h2 style="margin-bottom:12px">Aapke sawaal</h2>
     <div id="faqs"></div>
+  </div>
+</section>
+
+<!-- 11. CLOSING CTA -->
+<section class="band yl close">
+  <div class="wrap">
+    <p class="kick dark">Editing band karo. Posting shuru karo.</p>
+    <h2>Editor ek video ke ₹800 se ₹3,000 tak leta hai. Tum ₹299 mein ek baar seekh lo, aur apni videos khud banao.</h2>
+    <div class="cta-row" style="justify-content:center;margin-top:22px">
+      <a class="btn big pay dark" href="#offer">Haan, mujhe ye offer chahiye</a>
+    </div>
+    <p class="closeseat"><s>₹999</s> <b>₹299</b> · <span class="seatTxt"></span> · lifetime access</p>
   </div>
 </section>
 </main>
@@ -309,23 +435,78 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   document.getElementById('flow').innerHTML = steps.map(([k, h]) =>
     `<div class="st"><div class="ic">${svg(k, 36)}</div><span class="t">~1 min</span><h3>${esc(h)}</h3></div>`).join('');
 
-  const gets = ['Poora screen walkthrough video', 'Step-by-step PDF guide (11 pages)', 'Ready skill file: copy-paste setup', 'AI voice setup (Hinglish)', 'Title + description templates', 'Lifetime access'];
-  document.getElementById('gets').innerHTML = gets.map(t => `<div class="get">${svg('ok', 22)}${esc(t)}</div>`).join('');
+  document.getElementById('perks').innerHTML = [['film', 'Payment ke turant baad access'], ['clock', 'Lifetime access'], ['script', 'Step-by-step video guide'], ['ok', 'Razorpay secure checkout'], ['mic', 'Hinglish AI voice']]
+    .map(([k, t]) => `<div class="perk">${svg(k, 20)}${esc(t)}</div>`).join('');
+
+  // Creator references (creators ne permission di hai). Fill this to show the cards under the proof section:
+  // ['@handle', 'kya dikhata hai, e.g. 2.1M views ek reel pe', 'https://instagram.com/...']
+  const CREATORS = [];
+  if (CREATORS.length) {
+    const c = document.getElementById('creators');
+    c.innerHTML = CREATORS.map(([h, t, u]) => `<a class="cre" href="${esc(u)}" target="_blank" rel="noopener"><b>${esc(h)}</b><span>${esc(t)}</span></a>`).join('');
+    c.hidden = false;
+  }
+
+  const mods = [
+    ['Setup (~10 min)', 'Setup', 'Claude app, skill file aur AI Awaaz voice connect karna. Ek prompt "setup karo" aur sab ready.'],
+    ['Viral topic ideas', 'Ideas', 'Topic nahi pata? Ek line likho, AI tumhe topic ideas dega.'],
+    ['Hook wali script', 'Script', 'Shocking hook, story, decision, lesson: viral structure skill mein already hai. Roman Hinglish + Devanagari.'],
+    ['Hinglish AI voiceover', 'Voice', 'AI Awaaz se Hinglish awaaz. Captions aur shots awaaz ke saath sync.'],
+    ['Cartoon animation', 'Animate', 'Characters, backgrounds, props, camera movement, captions. Pehle preview sheet, phir final video.'],
+    ['Changes bolke karwao', 'Edit', '"Hook aur shocking banao", "shot 3 mein paise ka bag add karo": bolo aur ho gaya.'],
+    ['Render + upload', 'Upload', 'Final video Reels aur YouTube Shorts ke liye, title + description templates ke saath.'],
+    ['Ready skill file', 'FREE', 'faceless-shorts-maker.zip: upload karo, poora system tumhare Claude mein.'],
+    ['Poora walkthrough video + 11 page PDF', 'FREE', 'Har step screen pe, click by click. Atak gaye toh PDF kholo.']
+  ];
+  document.getElementById('mods').innerHTML = mods.map(([h, t, p], i) =>
+    `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><span class="tag${t === 'FREE' ? ' free' : ''}">${esc(t)}</span><p>${esc(p)}</p></li>`).join('');
+
+  const bonus = [
+    ['Ready skill file', 'Copy-paste setup. Script, voice aur animation ka poora system ek file mein.'],
+    ['Title + description templates', 'Har video ke liye ready format, taaki upload karte time sochna na pade.']
+  ];
+  document.getElementById('bonus').innerHTML = bonus.map(([h, p]) => `<div class="bon"><span class="tag free">FREE</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+
+  const cmp = [
+    ['Ek video ka kharcha', '₹800 – ₹3,000', '₹299 ek baar (course)'],
+    ['30 videos / mahina', '₹24,000 – ₹90,000', 'Course ka dobara kuch nahi'],
+    ['Time', '1–3 din wait', '~5 minute'],
+    ['Changes', 'Har revision pe wait', 'Bolo, turant ho jata hai'],
+    ['Hinglish voice', 'Voice artist alag se', 'AI voice built-in'],
+    ['Skill kiski?', 'Editor ki', 'Tumhari, hamesha ke liye']
+  ];
+  document.getElementById('cmpRows').innerHTML = cmp.map(([k, a, b]) => `<div class="cr" role="row"><span role="rowheader">${esc(k)}</span><span class="ed" role="cell">${esc(a)}</span><span class="us" role="cell">${esc(b)}</span></div>`).join('');
+
+  const bill = [['Poora screen walkthrough video', 'Included'], ['Step-by-step PDF guide (11 pages)', 'Included'], ['AI voice setup (Hinglish)', 'Included'], ['Ready skill file: copy-paste setup', 'FREE'], ['Title + description templates', 'FREE'], ['Lifetime access', 'Included']];
+  document.getElementById('bill').innerHTML = bill.map(([t, v]) => `<li><span class="ok">${svg('ok', 20)}${esc(t)}</span><span class="tag${v === 'FREE' ? ' free' : ''}">${esc(v)}</span></li>`).join('')
+    + `<li class="tot"><span>Aaj ka price</span><span><s class="was">₹999</s> <b>₹299</b></span></li>`;
 
   const faqs = [
     ['Chehra dikhana padega?', 'Nahi. Awaaz bhi AI ki hai.'],
-    ['Editing aani chahiye?', 'Nahi. Bas screen pe jo dikh raha hai, wahi follow karo.'],
+    ['Editing aani chahiye?', 'Nahi. Bas screen pe jo dikh raha hai, wahi follow karo. Changes bhi bolke hote hain.'],
     ['Sach mein 5 minute?', 'Haan, setup ke baad. Pehli 2-3 videos mein thoda zyada time lagega.'],
-    ['Kya chahiye?', 'Bas laptop aur internet.'],
+    ['Kya chahiye?', 'Bas laptop (Windows ya Mac) aur internet. Camera, mic, editing software ya coding kuch nahi.'],
+    ['Phone se ban jayega?', 'Video banane ke liye laptop chahiye. Ban jaane ke baad phone se upload kar sakte ho.'],
+    ['Coding aani chahiye?', 'Nahi. Sab copy-paste hai, aur PDF + video mein har step dikhaya hai.'],
+    ['Kaun si language mein video banegi?', 'Course Hinglish voice ke saath sikhata hai. Script Roman Hinglish aur Devanagari dono mein milti hai.'],
+    ['Kaun se topics pe video bana sakte hain?', 'Business stories, history, "agar aap ... hote", facts: koi bhi story wala topic. Reels aur YouTube Shorts dono ke liye.'],
     ['Payment ke baad course kaise milega?', 'Payment hote hi screen pe course ka link aata hai: PDF, skill file aur walkthrough video.'],
+    ['Payment ho gaya par link nahi mila?', 'Contact page pe humse baat karo. Link na mile toh 48 ghante mein paisa wapas (refund policy).'],
     ['Kamai ki guarantee hai?', 'Nahi. Skill tumhe milegi, consistency tumhari.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
 
   const left = Math.max(0, TOTAL_SEATS - SEATS_SOLD);
-  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} bachi` : 'Sold out';
+  for (const t of document.querySelectorAll('.seatTxt')) t.textContent = left > 0 ? `${left}/${TOTAL_SEATS} seats bachi` : 'Sold out';
   for (const f of document.querySelectorAll('.seatFill')) f.style.width = Math.max(2, left / TOTAL_SEATS * 100) + '%';
 
+
+  // Smooth reveal on scroll
+  const rvs = document.querySelectorAll('.rv');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => { for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }, {rootMargin: '0px 0px -8% 0px'});
+    for (const r of rvs) io.observe(r);
+  } else for (const r of rvs) r.classList.add('in');
 
   // Promo codes: each entry is the Razorpay link + price, encrypted with the code itself (AES-GCM, PBKDF2).
   // Add one with tools/promo.py CODE URL PRICE. The link can't be read from the source without the code.
@@ -353,7 +534,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
     if (!r) { msg.className = 'bad'; msg.textContent = 'Galat code'; return; }
     PRICE = r.p; PROMO_ON = true;
     for (const a of document.querySelectorAll('.pay')) a.href = r.u;
-    for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b')) {
+    for (const el of document.querySelectorAll('.now, .ticket .big, .sticky-cta b, .bill .tot b, .closeseat b, .topline b')) {
       el.innerHTML = el.classList.contains('big') ? '<s class="was">₹299</s> ₹' + r.p : '₹' + r.p;
     }
     document.getElementById('enrollBig').textContent = '₹' + r.p + ' mein join karo';
