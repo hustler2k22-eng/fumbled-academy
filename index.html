@@ -290,7 +290,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
 <section class="band rv" id="inside">
   <div class="wrap">
     <p class="kick">Course ke andar kya hai?</p>
-    <div class="head"><h2>Viral cartoon video ka poora system. <span class="hl">Aaj se tumhara.</span></h2></div>
+    <div class="head"><h2>Payment ke baad tumhe <span class="hl">ye 3 cheezein</span> milengi</h2></div>
     <div class="mods-wrap">
       <ol class="mods" id="mods"></ol>
       <div class="pages">
@@ -301,16 +301,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
         <p class="note" style="grid-column:1/-1">Asli PDF guide ke pages</p>
       </div>
     </div>
-    <p class="vsnote">Ye sirf PDF ya prompt list nahi hai. Ready skill file + video + guide: setup karo aur seedha video banao.</p>
-  </div>
-</section>
-
-<!-- 7. BONUS stack -->
-<section class="band rv" style="padding-top:0">
-  <div class="wrap">
-    <p class="kick">Free gifts</p>
-    <div class="head"><h2>Course ke saath ye bhi <span class="hl">free</span></h2></div>
-    <div class="bonus" id="bonus"></div>
+    <p class="vsnote">Sab Google Drive link pe, payment hote hi. Setup karo aur seedha video banao.</p>
   </div>
 </section>
 
@@ -448,24 +439,12 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   }
 
   const mods = [
-    ['Setup (~10 min)', 'Setup', 'Claude app, skill file aur AI Awaaz voice connect karna. Ek prompt "setup karo" aur sab ready.'],
-    ['Viral topic ideas', 'Ideas', 'Topic nahi pata? Ek line likho, AI tumhe topic ideas dega.'],
-    ['Hook wali script', 'Script', 'Shocking hook, story, decision, lesson: viral structure skill mein already hai. Roman Hinglish + Devanagari.'],
-    ['Hinglish AI voiceover', 'Voice', 'AI Awaaz se Hinglish awaaz. Captions aur shots awaaz ke saath sync.'],
-    ['Cartoon animation', 'Animate', 'Characters, backgrounds, props, camera movement, captions. Pehle preview sheet, phir final video.'],
-    ['Changes bolke karwao', 'Edit', '"Hook aur shocking banao", "shot 3 mein paise ka bag add karo": bolo aur ho gaya.'],
-    ['Render + upload', 'Upload', 'Final video Reels aur YouTube Shorts ke liye, title + description templates ke saath.'],
-    ['Ready skill file', 'FREE', 'faceless-shorts-maker.zip: upload karo, poora system tumhare Claude mein.'],
-    ['Poora walkthrough video + 11 page PDF', 'FREE', 'Har step screen pe, click by click. Atak gaye toh PDF kholo.']
+    ['Poora walkthrough video', 'Video', 'Setup se final video tak, har step screen pe, click by click.'],
+    ['Step-by-step PDF guide (11 pages)', 'PDF', 'Kya chahiye, setup, script, voice, animate, upload. Atak gaye toh PDF kholo.'],
+    ['Ready skill file', 'Skill', 'faceless-shorts-maker.zip: upload karo, poora system tumhare Claude mein. Copy-paste setup.']
   ];
   document.getElementById('mods').innerHTML = mods.map(([h, t, p], i) =>
-    `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><span class="tag${t === 'FREE' ? ' free' : ''}">${esc(t)}</span><p>${esc(p)}</p></li>`).join('');
-
-  const bonus = [
-    ['Ready skill file', 'Copy-paste setup. Script, voice aur animation ka poora system ek file mein.'],
-    ['Title + description templates', 'Har video ke liye ready format, taaki upload karte time sochna na pade.']
-  ];
-  document.getElementById('bonus').innerHTML = bonus.map(([h, p]) => `<div class="bon"><span class="tag free">FREE</span><h3>${esc(h)}</h3><p>${esc(p)}</p></div>`).join('');
+    `<li><span class="n">${String(i + 1).padStart(2, '0')}</span><h3>${esc(h)}</h3><span class="tag">${esc(t)}</span><p>${esc(p)}</p></li>`).join('');
 
   const cmp = [
     ['Ek video ka kharcha', '₹800 – ₹3,000', '₹299 ek baar (course)'],
@@ -477,7 +456,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:299,curre
   ];
   document.getElementById('cmpRows').innerHTML = cmp.map(([k, a, b]) => `<div class="cr" role="row"><span role="rowheader">${esc(k)}</span><span class="ed" role="cell">${esc(a)}</span><span class="us" role="cell">${esc(b)}</span></div>`).join('');
 
-  const bill = [['Poora screen walkthrough video', 'Included'], ['Step-by-step PDF guide (11 pages)', 'Included'], ['AI voice setup (Hinglish)', 'Included'], ['Ready skill file: copy-paste setup', 'FREE'], ['Title + description templates', 'FREE'], ['Lifetime access', 'Included']];
+  const bill = [['Poora screen walkthrough video', 'Included'], ['Step-by-step PDF guide (11 pages)', 'Included'], ['AI voice setup (Hinglish)', 'Included'], ['Ready skill file: copy-paste setup', 'Included'], ['Title + description templates', 'Included'], ['Lifetime access', 'Included']];
   document.getElementById('bill').innerHTML = bill.map(([t, v]) => `<li><span class="ok">${svg('ok', 20)}${esc(t)}</span><span class="tag${v === 'FREE' ? ' free' : ''}">${esc(v)}</span></li>`).join('')
     + `<li class="tot"><span>Aaj ka price</span><span><s class="was">₹999</s> <b>₹299</b></span></li>`;
 
