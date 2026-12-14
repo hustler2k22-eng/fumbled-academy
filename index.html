@@ -183,6 +183,14 @@ p{margin:0}
  .rail{margin-right:calc(-1*max(5vw,18px));padding-right:max(5vw,18px)}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}.js .rv{opacity:1;transform:none;transition:none}}
+.paysteps{font-size:13px;color:var(--mut,#b9b3a8);margin:10px 0 0}
+.iab{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.72);display:none;align-items:flex-end;justify-content:center}
+.iab.on{display:flex}
+.iab .sh{background:var(--card,#1b1712);border:1.5px solid #5a3d17;border-radius:22px 22px 0 0;max-width:520px;width:100%;padding:22px 20px 26px;text-align:center}
+.iab h3{margin:0 0 8px;font-size:19px}
+.iab p{margin:0 0 14px;font-size:14px;line-height:1.5}
+.iab .btn{width:100%;margin-top:8px}
+.iab .alt{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px;margin-top:12px;cursor:pointer}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <!-- Meta Pixel -->
@@ -299,6 +307,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
       <div class="seat" style="margin:10px auto 0"><div class="lbl"><span>Seats bachi hain</span><b class="seatTxt"></b></div><div class="track"><i class="seatFill"></i></div></div>
       <ul class="inc" id="inc"></ul>
       <a class="btn big pay" id="enrollBig" href="#offer">₹499 mein join karo</a>
+      <p class="paysteps">1 minute ka kaam: email + phone daalo → UPI / card se pay → course link turant email pe</p>
       <p class="trust">🔒 Razorpay secure · UPI, card, netbanking · Link na mile toh paisa wapas (<a href="refund.html">refund policy</a>)</p>
       <div class="promo"><p class="plab">Promo code hai?</p>
         <form id="promoForm" autocomplete="off"><input id="promoIn" aria-label="Promo code" placeholder="Code" maxlength="24"><button class="btn sm" type="submit">Apply</button></form>
@@ -471,12 +480,44 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   // Fallback: the Razorpay payment page, if the popup script hasn't loaded or a promo code is applied.
   let PROMO_ON = false;
   const rzpBtn = () => document.querySelector('#rzpForm a.PaymentButton, #rzpForm button');
+  // Instagram / Facebook in-app browsers often can't hand off to a UPI app, so payments time out.
+  // In those browsers, offer to open the page in the phone's real browser before checkout.
+  const UA = navigator.userAgent || '';
+  const IN_APP = /Instagram|FBAN|FBAV|FB_IAB|FBIOS/i.test(UA);
+  const ANDROID = /Android/i.test(UA);
+  let iabSeen = false;
+  const openCheckout = (a) => {
+    if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'});
+    const b = !PROMO_ON && rzpBtn();
+    if (b) b.click(); else window.open(a.href, '_blank', 'noopener');
+  };
+  let iab = null, iabFor = null;
+  if (IN_APP) {
+    iab = document.createElement('div');
+    iab.className = 'iab';
+    iab.innerHTML = '<div class="sh" role="dialog" aria-label="Browser mein kholo">'
+      + '<h3>Payment smooth karne ke liye</h3>'
+      + (ANDROID
+        ? '<p>Instagram/Facebook ke andar UPI app kabhi-kabhi nahi khulta. Chrome mein kholo, wahan payment 1 tap mein hoga.</p><a class="btn big" id="iabGo" href="#">Chrome mein kholo →</a>'
+        : '<p>Instagram/Facebook ke andar UPI app kabhi-kabhi nahi khulta. Upar right mein <b>⋯</b> dabao → <b>"Open in external browser"</b>, phir wahan Join dabao.</p>')
+      + '<button class="alt" id="iabStay" type="button">Nahi, yahin pay karunga</button></div>';
+    document.body.appendChild(iab);
+    iab.addEventListener('click', e => { if (e.target === iab) iab.classList.remove('on'); });
+    document.getElementById('iabStay').addEventListener('click', () => { iab.classList.remove('on'); if (iabFor) openCheckout(iabFor); });
+    const go = document.getElementById('iabGo');
+    if (go) go.addEventListener('click', e => {
+      e.preventDefault();
+      if (window.fbq) fbq('trackCustom', 'OpenInBrowser');
+      const u = location.href.replace(/^https?:\/\//, '').split('#')[0];
+      location.href = 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
+    });
+  }
   if (PAY_LINK) for (const a of document.querySelectorAll('.pay')) {
     a.href = PAY_LINK; a.rel = 'noopener';
     a.addEventListener('click', ev => {
-      if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'});
-      const b = !PROMO_ON && rzpBtn();
-      if (b) { ev.preventDefault(); b.click(); }
+      ev.preventDefault();
+      if (iab && !iabSeen) { iabSeen = true; iabFor = a; iab.classList.add('on'); return; }
+      openCheckout(a);
     });
   }
 }
