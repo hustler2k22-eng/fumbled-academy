@@ -9,7 +9,19 @@
 !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
 fbq('init','2004094107652181');
 fbq('track','PageView');
-if (!sessionStorage.getItem('fa_purchase')) { fbq('track','Purchase',{value:499,currency:'INR',content_name:'Fumbled Academy course'}); sessionStorage.setItem('fa_purchase','1'); }
+// Purchase dedupe with the server-side event (Conversions API, sent by the Razorpay webhook
+// Apps Script). Both sides use the Razorpay payment id as event_id, so Meta counts the sale once.
+// If Razorpay didn't put the payment id in this URL we can't dedupe, so the browser sends a
+// custom event instead and the server's Purchase is the one that counts.
+(function () {
+  if (sessionStorage.getItem('fa_purchase')) return;
+  var q = new URLSearchParams(location.search);
+  var pid = q.get('razorpay_payment_id') || q.get('payment_id') || '';
+  var data = {value:499, currency:'INR', content_name:'Fumbled Academy course'};
+  if (/^pay_[A-Za-z0-9]+$/.test(pid)) fbq('track', 'Purchase', data, {eventID: pid});
+  else fbq('trackCustom', 'PurchaseBrowser', data);
+  sessionStorage.setItem('fa_purchase', '1');
+})();
 </script>
 <style>
 body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0D0D10;color:#fff;font:17px/1.6 Inter,system-ui,-apple-system,sans-serif;text-align:center;padding:24px}
