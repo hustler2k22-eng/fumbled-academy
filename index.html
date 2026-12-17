@@ -505,9 +505,26 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
     if (go) go.addEventListener('click', e => {
       e.preventDefault();
       if (window.fbq) fbq('trackCustom', 'OpenInBrowser');
-      const u = location.href.replace(/^https?:\/\//, '').split('#')[0];
+      // pay=1 tells the page, once it opens in Chrome, to open the payment popup by itself.
+      const url = new URL(location.href); url.hash = ''; url.searchParams.set('pay', '1');
+      const u = url.href.replace(/^https?:\/\//, '');
       location.href = 'intent://' + u + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(location.href) + ';end';
     });
+  }
+  // Arrived from the "Chrome mein kholo" handoff: open the Razorpay popup straight away,
+  // so the visitor doesn't have to find and tap Join again.
+  const q = new URLSearchParams(location.search);
+  if (q.get('pay') === '1' && !IN_APP) {
+    q.delete('pay');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + '#offer');
+    document.getElementById('offer').scrollIntoView();
+    if (window.fbq) fbq('trackCustom', 'AutoCheckoutFromChrome');
+    let tries = 0;
+    const wait = setInterval(() => {
+      const b = rzpBtn();
+      if (b) { clearInterval(wait); if (window.fbq) fbq('track', 'InitiateCheckout', {value: PRICE, currency: 'INR'}); b.click(); }
+      else if (++tries > 50) clearInterval(wait);  // script didn't load in ~10s: leave the visitor at the offer card
+    }, 200);
   }
   if (PAY_LINK) for (const a of document.querySelectorAll('.pay')) {
     a.href = PAY_LINK; a.rel = 'noopener';
