@@ -3,13 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <title>Faceless cartoon video course ₹499 | Fumbled Academy</title>
 <meta name="description" content="Bina chehra dikhaye, bina editing ke animated YouTube videos aur reels banao, ~5 min mein. ₹999 ka course, pehle 50 logon ke liye ₹499.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:only light;--bg:#FFF8EF;--bg2:#FFF1DF;--card:#FFFFFF;--line:#EEDDC6;--yl:#C2410C;--or:#FF7A2F;--grad:linear-gradient(100deg,#FFD84A,#FF8A3D);--tgrad:linear-gradient(100deg,#D97706,#C2410C);--wh:#1F160D;--mut:#6B5A48;--red:#DC2626;--ok:#16A34A;--warm:linear-gradient(160deg,#FFF3E0,#FFE6C4);--warmline:#F3C68E}
+:root{color-scheme:light dark;--bg:#FFF8EF;--bg2:#FFF1DF;--card:#FFFFFF;--line:#EEDDC6;--yl:#C2410C;--or:#FF7A2F;--grad:linear-gradient(100deg,#FFD84A,#FF8A3D);--tgrad:linear-gradient(100deg,#D97706,#C2410C);--wh:#1F160D;--mut:#6B5A48;--red:#DC2626;--ok:#16A34A;--warm:linear-gradient(160deg,#FFF3E0,#FFE6C4);--warmline:#F3C68E;--track:#F4E4CF;--trackline:#E6CFB0;--icbg:#FFF0D9;--tagbg:#FFE9C7;--bad:#C0322A}
+/* Phone in dark mode: our own dark palette (also stops Samsung/Chrome from auto-inverting the light one) */
+@media (prefers-color-scheme:dark){:root{--bg:#0B0907;--bg2:#15110D;--card:#1A1510;--line:#2E261D;--yl:#FFC83D;--tgrad:linear-gradient(100deg,#FFD84A,#FF8A3D);--wh:#FFF8EE;--mut:#B3A797;--red:#FF5A4E;--ok:#3DDC84;--warm:linear-gradient(160deg,#2a1d0e,#17110b);--warmline:#5a3d17;--track:#3a2f24;--trackline:#4a3c2d;--icbg:rgba(255,200,61,.12);--tagbg:#2a221a;--bad:#ff8c84}}
 *{box-sizing:border-box;min-width:0}
 html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:70px}
 body{margin:0;background:var(--bg);color:var(--wh);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:118px}
@@ -66,7 +68,7 @@ p{margin:0}
 .seat{width:min(340px,100%);margin-top:4px}
 .seat .lbl{display:flex;justify-content:space-between;font-size:14px;font-weight:600;color:var(--wh);margin-bottom:7px}
 .seat .lbl b{color:var(--red);font-weight:800}
-.track{height:12px;border-radius:99px;background:#F4E4CF;overflow:hidden;box-shadow:inset 0 0 0 1px #E6CFB0}
+.track{height:12px;border-radius:99px;background:var(--track);overflow:hidden;box-shadow:inset 0 0 0 1px var(--trackline)}
 .track i{display:block;height:100%;background:linear-gradient(90deg,#FF4D3D,#FFB13D);border-radius:99px;box-shadow:0 0 10px rgba(255,90,60,.45)}
 .perks{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-top:30px;color:var(--mut);font-size:14px;font-weight:600}
 .perks span{display:flex;gap:7px;align-items:center}
@@ -120,9 +122,9 @@ p{margin:0}
 .kc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:48px minmax(0,1fr);gap:2px 14px;align-items:center}
 .kc .ic{grid-row:span 2}
 .kc h3{font-size:17px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.kc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:#FFF0D9}
+.kc .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--icbg)}
 .kc p{color:var(--mut);font-size:14px;line-height:1.4}
-.kc .tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;background:#FFE9C7;color:var(--yl)}
+.kc .tag{font-size:11px;font-weight:800;border-radius:6px;padding:3px 8px;background:var(--tagbg);color:var(--yl)}
 .kc.gift{background:var(--warm);border:1.5px dashed var(--yl)}
 .kc.gift .tag{background:var(--grad);color:#1a1006}
 .fan{display:flex;justify-content:center;margin:34px auto 0;max-width:620px}
@@ -138,7 +140,7 @@ p{margin:0}
 .vc li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px dashed var(--line);padding-bottom:10px;font-size:15px}
 .vc li span{color:var(--mut)}
 .vc li b{text-align:right}
-.vc.bad li b{color:#C0322A}
+.vc.bad li b{color:var(--bad)}
 .vc.good{background:var(--warm);border-color:var(--warmline)}
 .vc.good li b{color:var(--yl)}
 /* offer */
@@ -192,6 +194,7 @@ p{margin:0}
 .iab p{margin:0 0 14px;font-size:14px;line-height:1.5}
 .iab .btn{width:100%;margin-top:8px}
 .iab .alt{background:none;border:0;color:inherit;text-decoration:underline;font-size:14px;margin-top:12px;cursor:pointer}
+@media (prefers-color-scheme:dark){.stat{box-shadow:none}.float{box-shadow:0 12px 30px rgba(0,0,0,.5)}.ph{box-shadow:0 30px 80px rgba(0,0,0,.6)}.fan img{box-shadow:0 14px 34px rgba(0,0,0,.5)}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 <!-- Meta Pixel -->
