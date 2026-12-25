@@ -100,6 +100,26 @@ p{margin:0}
 .reel .snd{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .snd:focus-visible{outline:3px solid var(--yl)}
 .mid{text-align:center;margin-top:26px}
+/* 19 styles: one sideways strip, 3 cards visible on a phone */
+.sty{--n:3;--gap:10px;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px)}
+.sty::-webkit-scrollbar{display:none}
+.sty:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+.st{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.st img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.st .nm{padding:8px 8px 10px;font:800 13px/1.2 'Plus Jakarta Sans',sans-serif;text-align:center;min-height:50px;display:grid;place-items:center}
+button.st{padding:0;color:inherit;font:inherit;cursor:pointer;display:block}
+.st .pic{position:relative;display:block}
+.st .play{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center}
+.st:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+.rv-dlg{border:0;padding:0;background:var(--card);color:var(--wh);border-radius:20px;width:min(92vw,340px);max-height:94vh;overflow:hidden}
+.rv-dlg::backdrop{background:rgba(0,0,0,.75)}
+.rv-dlg .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px 10px 16px;font:800 16px 'Plus Jakarta Sans',sans-serif}
+.rv-dlg .x{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.rv-dlg iframe{display:block;width:100%;height:min(calc(min(92vw,340px)*16/9),68vh);border:0;background:#000}
+.rv-dlg p{padding:12px 16px 16px;font-size:13px;color:var(--mut)}
+.rv-dlg a{color:var(--yl);font-weight:700}
+.how{max-width:620px;margin:16px auto 0;color:var(--mut);font-size:14px;text-align:center}
+@media(min-width:641px){.sty{--n:5;--gap:14px}.st .nm{font-size:15px}}
 /* 2 skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
 .sk{border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -259,6 +279,18 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   </div>
 </section>
 
+<!-- 19 STYLES -->
+<section class="band rv" id="styles" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p><b style="color:var(--wh)">19 styles</b>, ek hi course mein. Swipe karo 👉 ▶ dabake reel dekho.</p></div>
+    <div class="sty" id="styleGrid" tabindex="0" role="region" aria-label="19 video styles, side mein swipe karo"></div>
+    <dialog class="rv-dlg" id="styleDlg" aria-labelledby="styleDlgT"></dialog>
+    <p class="how">▶ wali reels alag-alag creators ki hain, humare course se nahi bani. Sirf style dikhane ke liye.</p>
+    <p class="how">Style chuno, guide ka prompt AI coding tool mein paste karo, code AI likhta hai. Ye advanced hissa hai, setup mein time lagta hai.</p>
+    <div class="mid"><a class="btn pay" href="#offer">Mujhe saare 19 styles chahiye</a></div>
+  </div>
+</section>
+
 <!-- 2 SKILLS -->
 <section class="band rv glow" id="story">
   <div class="wrap">
@@ -282,7 +314,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
       <img src="preview/pdf3.webp" alt="PDF: script" width="637" height="900" loading="lazy">
       <img src="preview/pdf4.webp" alt="PDF: voice aur animate" width="637" height="900" loading="lazy">
     </div>
-    <div class="setup"><span>⏱ Setup sirf 10-15 minute</span></div>
+    <div class="setup"><span>⏱ Cartoon reel setup: 10-15 min</span></div>
   </div>
 </section>
 
@@ -382,6 +414,80 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
     `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}<figcaption>${esc(t)}</figcaption></figure>`).join('');
 
+  // 19 styles: file in styles/, name, which part of the frame to keep in the tall crop,
+  // then a creator's YouTube Short in that style [video id, channel name, channel handle] (none = no good match found)
+  const styles = [
+    ['stick-figure', 'Stick Figure', 15, ['sxAtoM7HdKg', 'Stick Figure Science', 'StickFigureScience-i4q']],
+    ['anime', 'Anime', 12, ['1yojU-E8rv0', 'yumeframe', 'yume-frame']],
+    ['map-reveal', 'Map Reveal', 50, ['OZ0rVrVl1mc', 'MapBite', 'Mapbiteshorts']],
+    ['comic-book', 'Comic Book', 85, ['mLcYeXTA5MI', 'SparkVerse', 'SparkVerse21']],
+    ['whiteboard-hand', 'Whiteboard', 50, ['BSJ2EBT6Jz0', 'Animation World', 'Animation-w-k2d']],
+    ['pixel-quest', 'Pixel Quest', 12, ['m7k-nL78pfI', 'PixelLore', 'PixelLore21']],
+    ['doodle-world', 'Doodle World', 45, ['PIkkNAPMz8Q', 'Notebook 2D', 'Notebook2D']],
+    ['archival-doc', 'Archival Documentary', 55, ['Zccs-gpjYj8', 'Past In Pieces', 'PastInPieces-PIPS']],
+    ['cartoon', 'Cartoon Characters', 48, ['osDmR-GWw_o', 'MoneyToons', 'MoneyToons-Y7']],
+    ['pictogram', 'Pictogram', 88],
+    ['painted-history', 'Painted History', 62],
+    ['flat-vector', 'Flat Vector', 48, ['hCkyIuXEGGk', 'Kurzgesagt', 'kurzgesagt']],
+    ['chibi-history', 'Chibi History', 18, ['SH_y03BjhWc', 'ChibistoryTV', 'chibistorytv']],
+    ['isometric', 'Isometric World', 55, ['BBNTXjZImJQ', 'Cinnaboner Production', 'CinnabonerProduction']],
+    ['founder-story', 'Founder Story', 15],
+    ['ink-anatomy', 'Ink Anatomy', 20, ['189XMLwdWnQ', 'Ink Gains', 'InkGains']],
+    ['city-timelapse', 'City Timelapse', 50, ['dliXp33qTN4', 'CityRise 3D', 'aidanaknatova2932']],
+    ['stopmotion-paper', 'Paper Stop-Motion', 95, ['ALFHO7gGv2s', 'Sarah Capon', 'eyepicturedthis']],
+    ['storybook', 'Storybook', 22, ['0PWAF_lOrms', 'Paper Lanterns', 'PaperLanterns-e5e']]
+  ];
+  const sg = document.getElementById('styleGrid');
+  const styleCards = dup => styles.map(([f, n, x, reel], i) => {
+    const inner = `<span class="pic"><img src="styles/${f}.webp" alt="" style="object-position:${x}% 50%" width="640" height="360" loading="lazy" draggable="false">${reel ? '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>' : ''}</span><span class="nm">${esc(n)}</span>`;
+    const hide = dup ? ' aria-hidden="true"' : '';
+    return reel ? `<button type="button" class="st" data-i="${i}"${hide}${dup ? ' tabindex="-1"' : ` aria-label="${esc(n)} style ki reel dekho"`}>${inner}</button>`
+      : `<div class="st"${hide}>${inner}</div>`;
+  }).join('');
+  sg.innerHTML = styleCards(false);
+  // Tap a card: play the creator's own Short in YouTube's player. Nothing loads from YouTube before that.
+  const dlg = document.getElementById('styleDlg');
+  sg.addEventListener('click', e => {
+    const card = e.target.closest('button.st');
+    if (!card) return;
+    const [, n, , [id, who, handle]] = styles[card.dataset.i];
+    if (!dlg.showModal) { window.open('https://www.youtube.com/shorts/' + id, '_blank', 'noopener'); return; }
+    dlg.innerHTML = `<div class="hd"><span id="styleDlgT">${esc(n)}</span><button class="x" type="button" aria-label="Band karo">×</button></div>`
+      + `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(n)} reel, ${esc(who)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      + `<p>Reel: <a href="https://www.youtube.com/@${handle}" target="_blank" rel="noopener">${esc(who)}</a> (YouTube). Humare course se nahi bani, sirf style dikhane ke liye.</p>`;
+    for (const v of document.querySelectorAll('video')) if (!v.muted) { v.muted = true; const b = v.parentElement.querySelector('.snd'); if (b) b.innerHTML = svg('mute', 20); }
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
+  dlg.addEventListener('close', () => { if (!dlg.open) dlg.innerHTML = ''; });  // stops the video
+  // Slow drift to the left. Any touch, wheel, hover or focus stops it; it resumes 2.5s after the last one, and never moves behind an open reel.
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+    sg.innerHTML += styleCards(true);  // second copy, so the strip loops without a jump
+    let seen = false, held = false, until = 0, last = 0, pos = 0;
+    const rest = () => { until = performance.now() + 2500; };
+    const step = now => {
+      if (!seen) { last = 0; return; }
+      const dt = last ? Math.min(now - last, 50) : 0; last = now;
+      if (held || dlg.open || now < until) pos = sg.scrollLeft;
+      else {
+        const loop = sg.children[styles.length].offsetLeft - sg.children[0].offsetLeft;
+        pos += dt * 0.03;
+        if (pos >= loop) pos -= loop;
+        sg.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { pos = sg.scrollLeft; requestAnimationFrame(step); } }).observe(sg);
+    sg.addEventListener('touchstart', () => { held = true; }, {passive: true});
+    for (const t of ['touchend', 'touchcancel']) sg.addEventListener(t, () => { held = false; rest(); }, {passive: true});
+    // A flick keeps gliding after the finger lifts: wait until it has stopped.
+    sg.addEventListener('scroll', () => { if (held || performance.now() < until) rest(); }, {passive: true});
+    sg.addEventListener('wheel', rest, {passive: true});
+    sg.addEventListener('keydown', rest);
+    sg.addEventListener('mouseenter', () => { held = true; });
+    sg.addEventListener('mouseleave', () => { held = false; rest(); });
+  }
+
   if (STORY_VIDEO) {
     const f = document.getElementById('storyVid');
     f.innerHTML = `<video src="${esc(STORY_VIDEO)}" poster="preview/story.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}`;
@@ -403,6 +509,8 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
     ['pdf', '11-page Workflow PDF', 'Har page ek step. Copy-paste prompts ke saath.', '11 pages', ''],
     ['vid', 'Walkthrough video', 'Setup se final video tak, har click screen pe.', 'Video', ''],
     ['zip', 'Skill file', 'Asli engine. Ek baar upload, har video mein kaam.', 'Ready file', ''],
+    ['pdf', '19 styles ki guide', '249 pages (English). Har style ka look, scenes aur prompts.', 'NAYA', ''],
+    ['zip', 'Starter files', 'Saare prompts, 19 styles ki details aur 42 looks.', 'NAYA', ''],
     ['gift', '12 ready scripts', 'Agli 12 reels ki script ready. Bas paste karo.', 'BONUS', 'gift']
   ];
   document.getElementById('kit').innerHTML = kit.map(([i, h, p, t, c]) =>
@@ -412,17 +520,19 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('vsA').innerHTML = vs.map(([k, a]) => `<li><span>${esc(k)}</span><b>${esc(a)}</b></li>`).join('');
   document.getElementById('vsB').innerHTML = vs.map(([k, , b]) => `<li><span>${esc(k)}</span><b>${esc(b)}</b></li>`).join('');
 
-  const inc = ['11-page Workflow PDF + walkthrough video', 'Faceless Shorts Maker skill file', 'Hinglish AI voice setup', 'Title + description templates', 'BONUS: agli 12 reels ki ready scripts', 'Lifetime access'];
+  const inc = ['11-page Workflow PDF + walkthrough video', 'Faceless Shorts Maker skill file', '19 video styles ki guide + starter files', 'Hinglish AI voice setup', 'Title + description templates', 'BONUS: agli 12 reels ki ready scripts', 'Lifetime access'];
   document.getElementById('inc').innerHTML = inc.map(t => `<li>${svg('ok', 20)}${esc(t)}</li>`).join('');
 
   const faqs = [
     ['Chehra dikhana padega?', 'Nahi. Awaaz bhi AI ki hai.'],
-    ['Editing ya coding aani chahiye?', 'Nahi. Sab copy-paste hai, har step video mein dikhaya hai.'],
+    ['Editing ya coding aani chahiye?', 'Nahi. Cartoon reel wala tareeka poora copy-paste hai, har step video mein dikhaya hai. 19 styles mein code AI likhta hai, par terminal mein kuch commands paste karne padte hain.'],
     ['Kya chahiye?', 'Bas laptop (Windows ya Mac) aur internet.'],
-    ['Setup mein kitna time?', '10-15 minute. Uske baad har video ~5 minute.'],
+    ['Setup mein kitna time?', 'Cartoon reel wala tareeka: 10-15 minute, uske baad har video ~5 minute. 19 styles wala hissa advanced hai, usme zyada time lagta hai.'],
+    ['19 styles ready-made hain?', 'Nahi. Har style ki poori guide aur prompts milte hain. AI coding tool se apna chuna hua style ek baar set karna padta hai, phir usi style mein videos banate raho.'],
+    ['19 styles ke liye alag kharcha hai?', 'Haan, ho sakta hai. AI coding tool, AI API aur ElevenLabs voice ka kharcha alag hai, use ke hisaab se. Laptop mein 16 GB RAM ho toh behtar.'],
     ['Phone se ban jayega?', 'Video laptop pe banti hai. Upload phone se kar sakte ho.'],
     ['Topic kaise chunu?', 'Bonus mein agli 12 reels ki ready scripts hain. Wahan se shuru karo.'],
-    ['Course kaise milega?', 'Payment hote hi screen pe link aata hai: PDF, skill file, video.'],
+    ['Course kaise milega?', 'Payment hote hi screen pe link aata hai: PDF, skill file, video aur 19 styles ka folder.'],
     ['Kamai ki guarantee hai?', 'Nahi. Skill tumhe milegi, consistency tumhari.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
