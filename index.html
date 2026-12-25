@@ -100,17 +100,15 @@ p{margin:0}
 .reel .snd{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .snd:focus-visible{outline:3px solid var(--yl)}
 .mid{text-align:center;margin-top:26px}
-/* 19 styles */
-.sty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto}
-.st{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.st img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
-.st figcaption{padding:10px 12px 12px}
-.st b{display:block;font:800 15px/1.2 'Plus Jakarta Sans',sans-serif}
-.st small{display:block;margin-top:4px;color:var(--mut);font-size:12.5px;line-height:1.35}
-.st.more{display:grid;place-content:center;text-align:center;padding:16px;background:var(--warm);border:1.5px dashed var(--yl)}
-.st.more b{font-size:24px}
-.how{max-width:760px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--mut);font-size:15px}
-.how b{color:var(--wh)}
+/* 19 styles: one sideways strip, 3 cards visible on a phone */
+.sty{--n:3;--gap:10px;display:flex;gap:var(--gap);overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px)}
+.sty::-webkit-scrollbar{display:none}
+.sty:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
+.st{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.st img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
+.st figcaption{padding:8px 8px 10px;font:800 13px/1.2 'Plus Jakarta Sans',sans-serif;text-align:center;min-height:50px;display:grid;place-items:center}
+.how{max-width:620px;margin:16px auto 0;color:var(--mut);font-size:14px;text-align:center}
+@media(min-width:641px){.sty{--n:5;--gap:14px}.st figcaption{font-size:15px}}
 /* 2 skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
 .sk{border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -184,7 +182,6 @@ p{margin:0}
 .js .rv.in{opacity:1;transform:none}
 
 @media(max-width:640px){
- .sty{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st figcaption{padding:8px 10px 10px}.st b{font-size:14px}
  .skills,.vs{grid-template-columns:minmax(0,1fr)}
  .kit{grid-template-columns:minmax(0,1fr)}
  .stats{gap:8px}.stat{padding:16px 6px}.stat span{font-size:12.5px}
@@ -274,9 +271,9 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
 <!-- 19 STYLES -->
 <section class="band rv" id="styles" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p>Poore 19 styles ki guide. Jo pasand aaye, wo ek chuno.</p></div>
-    <div class="sty" id="styleGrid"></div>
-    <p class="how"><b>Kaise banta hai?</b> Har style ke copy-paste prompts guide mein hain. Apna style chuno, prompt AI coding tool (jaise Claude Code) mein paste karo, aur AI us style ka code likhta hai. Code tumhe nahi likhna. Ye advanced hissa hai, isme thoda time lagta hai. Jaldi shuru karna hai toh pehle upar wali cartoon reel wala aasan tareeka use karo.</p>
+    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p><b style="color:var(--wh)">19 styles</b>, ek hi course mein. Side mein swipe karo 👉</p></div>
+    <div class="sty" id="styleGrid" tabindex="0" role="region" aria-label="19 video styles, side mein swipe karo"></div>
+    <p class="how">Style chuno, guide ka prompt AI coding tool mein paste karo, code AI likhta hai. Ye advanced hissa hai, setup mein time lagta hai.</p>
     <div class="mid"><a class="btn pay" href="#offer">Mujhe saare 19 styles chahiye</a></div>
   </div>
 </section>
@@ -404,22 +401,45 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
     `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}<figcaption>${esc(t)}</figcaption></figure>`).join('');
 
-  // 19 styles: file in styles/, name, what it suits (order = the guide's order)
+  // 19 styles: file in styles/, name, which part of the frame to keep in the tall crop
   const styles = [
-    ['stick-figure', 'Stick Figure', '"What if" sawaal, science, comedy'], ['archival-doc', 'Archival Documentary', 'History, true crime, biography'],
-    ['anime', 'Anime', 'Kahani, hype, dramatic reveal'], ['map-reveal', 'Map Reveal', 'Geography, desh, insane facts'],
-    ['painted-history', 'Painted History', 'Yuddh aur purani ladaiyan'], ['pictogram', 'Pictogram', 'Survival rules, darawni videos'],
-    ['doodle-world', 'Doodle World', 'Purane zamane ki zindagi'], ['chibi-history', 'Chibi History', 'Cute characters wali history'],
-    ['ink-anatomy', 'Ink Anatomy', 'Fitness aur body science'], ['city-timelapse', 'City Timelapse', 'Sheher kaise bana, 3D mein'],
-    ['founder-story', 'Founder Story', 'Business aur company ki kahani'], ['flat-vector', 'Flat Vector', 'Science explainer'],
-    ['whiteboard-hand', 'Whiteboard', 'Padhai, business, tips'], ['isometric', 'Isometric World', 'Economy, tech, kaise kaam karta hai'],
-    ['cartoon', 'Cartoon Characters', 'Baat karte characters, stories'], ['comic-book', 'Comic Book', 'Adventure, science, cliffhanger'],
-    ['pixel-quest', 'Pixel Quest', 'Video game jaisi video'], ['stopmotion-paper', 'Paper Stop-Motion', 'Kaagaz ke characters'],
-    ['storybook', 'Storybook', 'Bachchon ki kahaniyan']
+    ['stick-figure', 'Stick Figure', 15], ['anime', 'Anime', 12], ['map-reveal', 'Map Reveal', 50], ['comic-book', 'Comic Book', 85],
+    ['whiteboard-hand', 'Whiteboard', 50], ['pixel-quest', 'Pixel Quest', 12], ['doodle-world', 'Doodle World', 45], ['archival-doc', 'Archival Documentary', 55],
+    ['cartoon', 'Cartoon Characters', 48], ['pictogram', 'Pictogram', 88], ['painted-history', 'Painted History', 62], ['flat-vector', 'Flat Vector', 48],
+    ['chibi-history', 'Chibi History', 18], ['isometric', 'Isometric World', 55], ['founder-story', 'Founder Story', 15], ['ink-anatomy', 'Ink Anatomy', 20],
+    ['city-timelapse', 'City Timelapse', 50], ['stopmotion-paper', 'Paper Stop-Motion', 95], ['storybook', 'Storybook', 22]
   ];
-  document.getElementById('styleGrid').innerHTML = styles.map(([f, n, d]) =>
-    `<figure class="st"><img src="styles/${f}.webp" alt="${esc(n)} style ka frame" width="640" height="360" loading="lazy"><figcaption><b>${esc(n)}</b><small>${esc(d)}</small></figcaption></figure>`).join('')
-    + '<div class="st more"><b class="g">+42 looks</b><small>Rang aur design badalne ke liye</small></div>';
+  const sg = document.getElementById('styleGrid');
+  const styleCards = dup => styles.map(([f, n, x]) =>
+    `<figure class="st"${dup ? ' aria-hidden="true"' : ''}><img src="styles/${f}.webp" alt="${dup ? '' : esc(n) + ' style ka frame'}" style="object-position:${x}% 50%" width="640" height="360" loading="lazy" draggable="false"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+  sg.innerHTML = styleCards(false);
+  // Slow drift to the left. Any touch, wheel, hover or focus stops it; it resumes 2.5s after the last one.
+  if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
+    sg.innerHTML += styleCards(true);  // second copy, so the strip loops without a jump
+    let seen = false, held = false, until = 0, last = 0, pos = 0;
+    const rest = () => { until = performance.now() + 2500; };
+    const step = now => {
+      if (!seen) { last = 0; return; }
+      const dt = last ? Math.min(now - last, 50) : 0; last = now;
+      if (held || now < until) pos = sg.scrollLeft;
+      else {
+        const loop = sg.children[styles.length].offsetLeft - sg.children[0].offsetLeft;
+        pos += dt * 0.03;
+        if (pos >= loop) pos -= loop;
+        sg.scrollLeft = pos;
+      }
+      requestAnimationFrame(step);
+    };
+    new IntersectionObserver(([e]) => { const was = seen; seen = e.isIntersecting; if (seen && !was) { pos = sg.scrollLeft; requestAnimationFrame(step); } }).observe(sg);
+    sg.addEventListener('touchstart', () => { held = true; }, {passive: true});
+    for (const t of ['touchend', 'touchcancel']) sg.addEventListener(t, () => { held = false; rest(); }, {passive: true});
+    // A flick keeps gliding after the finger lifts: wait until it has stopped.
+    sg.addEventListener('scroll', () => { if (held || performance.now() < until) rest(); }, {passive: true});
+    sg.addEventListener('wheel', rest, {passive: true});
+    sg.addEventListener('keydown', rest);
+    sg.addEventListener('mouseenter', () => { held = true; });
+    sg.addEventListener('mouseleave', () => { held = false; rest(); });
+  }
 
   if (STORY_VIDEO) {
     const f = document.getElementById('storyVid');
