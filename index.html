@@ -106,9 +106,20 @@ p{margin:0}
 .sty:focus-visible{outline:3px solid var(--yl);outline-offset:3px}
 .st{flex:0 0 calc((100% - (var(--n) - 1)*var(--gap))/var(--n));margin:0;border-radius:14px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
 .st img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;pointer-events:none}
-.st figcaption{padding:8px 8px 10px;font:800 13px/1.2 'Plus Jakarta Sans',sans-serif;text-align:center;min-height:50px;display:grid;place-items:center}
+.st .nm{padding:8px 8px 10px;font:800 13px/1.2 'Plus Jakarta Sans',sans-serif;text-align:center;min-height:50px;display:grid;place-items:center}
+button.st{padding:0;color:inherit;font:inherit;cursor:pointer;display:block}
+.st .pic{position:relative;display:block}
+.st .play{position:absolute;right:6px;bottom:6px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.62);color:#fff;display:grid;place-items:center}
+.st:focus-visible{outline:3px solid var(--yl);outline-offset:2px}
+.rv-dlg{border:0;padding:0;background:var(--card);color:var(--wh);border-radius:20px;width:min(92vw,340px);max-height:94vh;overflow:hidden}
+.rv-dlg::backdrop{background:rgba(0,0,0,.75)}
+.rv-dlg .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px 10px 16px;font:800 16px 'Plus Jakarta Sans',sans-serif}
+.rv-dlg .x{width:44px;height:44px;border:0;background:none;color:inherit;font-size:26px;line-height:1;cursor:pointer}
+.rv-dlg iframe{display:block;width:100%;height:min(calc(min(92vw,340px)*16/9),68vh);border:0;background:#000}
+.rv-dlg p{padding:12px 16px 16px;font-size:13px;color:var(--mut)}
+.rv-dlg a{color:var(--yl);font-weight:700}
 .how{max-width:620px;margin:16px auto 0;color:var(--mut);font-size:14px;text-align:center}
-@media(min-width:641px){.sty{--n:5;--gap:14px}.st figcaption{font-size:15px}}
+@media(min-width:641px){.sty{--n:5;--gap:14px}.st .nm{font-size:15px}}
 /* 2 skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
 .sk{border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -271,8 +282,10 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
 <!-- 19 STYLES -->
 <section class="band rv" id="styles" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p><b style="color:var(--wh)">19 styles</b>, ek hi course mein. Side mein swipe karo 👉</p></div>
+    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p><b style="color:var(--wh)">19 styles</b>, ek hi course mein. Swipe karo 👉 ▶ dabake reel dekho.</p></div>
     <div class="sty" id="styleGrid" tabindex="0" role="region" aria-label="19 video styles, side mein swipe karo"></div>
+    <dialog class="rv-dlg" id="styleDlg" aria-labelledby="styleDlgT"></dialog>
+    <p class="how">▶ wali reels alag-alag creators ki hain, humare course se nahi bani. Sirf style dikhane ke liye.</p>
     <p class="how">Style chuno, guide ka prompt AI coding tool mein paste karo, code AI likhta hai. Ye advanced hissa hai, setup mein time lagta hai.</p>
     <div class="mid"><a class="btn pay" href="#offer">Mujhe saare 19 styles chahiye</a></div>
   </div>
@@ -401,19 +414,53 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
     `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}<figcaption>${esc(t)}</figcaption></figure>`).join('');
 
-  // 19 styles: file in styles/, name, which part of the frame to keep in the tall crop
+  // 19 styles: file in styles/, name, which part of the frame to keep in the tall crop,
+  // then a creator's YouTube Short in that style [video id, channel name, channel handle] (none = no good match found)
   const styles = [
-    ['stick-figure', 'Stick Figure', 15], ['anime', 'Anime', 12], ['map-reveal', 'Map Reveal', 50], ['comic-book', 'Comic Book', 85],
-    ['whiteboard-hand', 'Whiteboard', 50], ['pixel-quest', 'Pixel Quest', 12], ['doodle-world', 'Doodle World', 45], ['archival-doc', 'Archival Documentary', 55],
-    ['cartoon', 'Cartoon Characters', 48], ['pictogram', 'Pictogram', 88], ['painted-history', 'Painted History', 62], ['flat-vector', 'Flat Vector', 48],
-    ['chibi-history', 'Chibi History', 18], ['isometric', 'Isometric World', 55], ['founder-story', 'Founder Story', 15], ['ink-anatomy', 'Ink Anatomy', 20],
-    ['city-timelapse', 'City Timelapse', 50], ['stopmotion-paper', 'Paper Stop-Motion', 95], ['storybook', 'Storybook', 22]
+    ['stick-figure', 'Stick Figure', 15, ['sxAtoM7HdKg', 'Stick Figure Science', 'StickFigureScience-i4q']],
+    ['anime', 'Anime', 12, ['1yojU-E8rv0', 'yumeframe', 'yume-frame']],
+    ['map-reveal', 'Map Reveal', 50, ['OZ0rVrVl1mc', 'MapBite', 'Mapbiteshorts']],
+    ['comic-book', 'Comic Book', 85, ['mLcYeXTA5MI', 'SparkVerse', 'SparkVerse21']],
+    ['whiteboard-hand', 'Whiteboard', 50, ['BSJ2EBT6Jz0', 'Animation World', 'Animation-w-k2d']],
+    ['pixel-quest', 'Pixel Quest', 12, ['m7k-nL78pfI', 'PixelLore', 'PixelLore21']],
+    ['doodle-world', 'Doodle World', 45, ['PIkkNAPMz8Q', 'Notebook 2D', 'Notebook2D']],
+    ['archival-doc', 'Archival Documentary', 55, ['Zccs-gpjYj8', 'Past In Pieces', 'PastInPieces-PIPS']],
+    ['cartoon', 'Cartoon Characters', 48, ['osDmR-GWw_o', 'MoneyToons', 'MoneyToons-Y7']],
+    ['pictogram', 'Pictogram', 88],
+    ['painted-history', 'Painted History', 62],
+    ['flat-vector', 'Flat Vector', 48, ['hCkyIuXEGGk', 'Kurzgesagt', 'kurzgesagt']],
+    ['chibi-history', 'Chibi History', 18, ['SH_y03BjhWc', 'ChibistoryTV', 'chibistorytv']],
+    ['isometric', 'Isometric World', 55, ['BBNTXjZImJQ', 'Cinnaboner Production', 'CinnabonerProduction']],
+    ['founder-story', 'Founder Story', 15],
+    ['ink-anatomy', 'Ink Anatomy', 20, ['189XMLwdWnQ', 'Ink Gains', 'InkGains']],
+    ['city-timelapse', 'City Timelapse', 50, ['dliXp33qTN4', 'CityRise 3D', 'aidanaknatova2932']],
+    ['stopmotion-paper', 'Paper Stop-Motion', 95, ['ALFHO7gGv2s', 'Sarah Capon', 'eyepicturedthis']],
+    ['storybook', 'Storybook', 22, ['0PWAF_lOrms', 'Paper Lanterns', 'PaperLanterns-e5e']]
   ];
   const sg = document.getElementById('styleGrid');
-  const styleCards = dup => styles.map(([f, n, x]) =>
-    `<figure class="st"${dup ? ' aria-hidden="true"' : ''}><img src="styles/${f}.webp" alt="${dup ? '' : esc(n) + ' style ka frame'}" style="object-position:${x}% 50%" width="640" height="360" loading="lazy" draggable="false"><figcaption>${esc(n)}</figcaption></figure>`).join('');
+  const styleCards = dup => styles.map(([f, n, x, reel], i) => {
+    const inner = `<span class="pic"><img src="styles/${f}.webp" alt="" style="object-position:${x}% 50%" width="640" height="360" loading="lazy" draggable="false">${reel ? '<span class="play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor"/></svg></span>' : ''}</span><span class="nm">${esc(n)}</span>`;
+    const hide = dup ? ' aria-hidden="true"' : '';
+    return reel ? `<button type="button" class="st" data-i="${i}"${hide}${dup ? ' tabindex="-1"' : ` aria-label="${esc(n)} style ki reel dekho"`}>${inner}</button>`
+      : `<div class="st"${hide}>${inner}</div>`;
+  }).join('');
   sg.innerHTML = styleCards(false);
-  // Slow drift to the left. Any touch, wheel, hover or focus stops it; it resumes 2.5s after the last one.
+  // Tap a card: play the creator's own Short in YouTube's player. Nothing loads from YouTube before that.
+  const dlg = document.getElementById('styleDlg');
+  sg.addEventListener('click', e => {
+    const card = e.target.closest('button.st');
+    if (!card) return;
+    const [, n, , [id, who, handle]] = styles[card.dataset.i];
+    if (!dlg.showModal) { window.open('https://www.youtube.com/shorts/' + id, '_blank', 'noopener'); return; }
+    dlg.innerHTML = `<div class="hd"><span id="styleDlgT">${esc(n)}</span><button class="x" type="button" aria-label="Band karo">×</button></div>`
+      + `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0" title="${esc(n)} reel, ${esc(who)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>`
+      + `<p>Reel: <a href="https://www.youtube.com/@${handle}" target="_blank" rel="noopener">${esc(who)}</a> (YouTube). Humare course se nahi bani, sirf style dikhane ke liye.</p>`;
+    for (const v of document.querySelectorAll('video')) if (!v.muted) { v.muted = true; const b = v.parentElement.querySelector('.snd'); if (b) b.innerHTML = svg('mute', 20); }
+    dlg.showModal();
+  });
+  dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('.x')) dlg.close(); });
+  dlg.addEventListener('close', () => { if (!dlg.open) dlg.innerHTML = ''; });  // stops the video
+  // Slow drift to the left. Any touch, wheel, hover or focus stops it; it resumes 2.5s after the last one, and never moves behind an open reel.
   if (!matchMedia('(prefers-reduced-motion:reduce)').matches && 'IntersectionObserver' in window) {
     sg.innerHTML += styleCards(true);  // second copy, so the strip loops without a jump
     let seen = false, held = false, until = 0, last = 0, pos = 0;
@@ -421,7 +468,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
     const step = now => {
       if (!seen) { last = 0; return; }
       const dt = last ? Math.min(now - last, 50) : 0; last = now;
-      if (held || now < until) pos = sg.scrollLeft;
+      if (held || dlg.open || now < until) pos = sg.scrollLeft;
       else {
         const loop = sg.children[styles.length].offsetLeft - sg.children[0].offsetLeft;
         pos += dt * 0.03;
