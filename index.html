@@ -100,6 +100,17 @@ p{margin:0}
 .reel .snd{position:absolute;right:8px;top:8px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(0,0,0,.6);color:#fff;cursor:pointer;display:grid;place-items:center}
 .snd:focus-visible{outline:3px solid var(--yl)}
 .mid{text-align:center;margin-top:26px}
+/* 19 styles */
+.sty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1000px;margin:0 auto}
+.st{margin:0;border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.st img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.st figcaption{padding:10px 12px 12px}
+.st b{display:block;font:800 15px/1.2 'Plus Jakarta Sans',sans-serif}
+.st small{display:block;margin-top:4px;color:var(--mut);font-size:12.5px;line-height:1.35}
+.st.more{display:grid;place-content:center;text-align:center;padding:16px;background:var(--warm);border:1.5px dashed var(--yl)}
+.st.more b{font-size:24px}
+.how{max-width:760px;margin:26px auto 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:var(--mut);font-size:15px}
+.how b{color:var(--wh)}
 /* 2 skills */
 .skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:900px;margin:0 auto}
 .sk{border-radius:24px;padding:28px;background:var(--card);border:1px solid var(--line);position:relative;overflow:hidden}
@@ -173,6 +184,7 @@ p{margin:0}
 .js .rv.in{opacity:1;transform:none}
 
 @media(max-width:640px){
+ .sty{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.st figcaption{padding:8px 10px 10px}.st b{font-size:14px}
  .skills,.vs{grid-template-columns:minmax(0,1fr)}
  .kit{grid-template-columns:minmax(0,1fr)}
  .stats{gap:8px}.stat{padding:16px 6px}.stat span{font-size:12.5px}
@@ -259,6 +271,16 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   </div>
 </section>
 
+<!-- 19 STYLES -->
+<section class="band rv" id="styles" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-h"><span class="kick">NAYA · ISI ₹499 MEIN</span><h2>Feed mein jo style dikhe, <span class="g">wo tum bhi bana sakte ho</span></h2><p>Poore 19 styles ki guide. Jo pasand aaye, wo ek chuno.</p></div>
+    <div class="sty" id="styleGrid"></div>
+    <p class="how"><b>Kaise banta hai?</b> Har style ke copy-paste prompts guide mein hain. Apna style chuno, prompt AI coding tool (jaise Claude Code) mein paste karo, aur AI us style ka code likhta hai. Code tumhe nahi likhna. Ye advanced hissa hai, isme thoda time lagta hai. Jaldi shuru karna hai toh pehle upar wali cartoon reel wala aasan tareeka use karo.</p>
+    <div class="mid"><a class="btn pay" href="#offer">Mujhe saare 19 styles chahiye</a></div>
+  </div>
+</section>
+
 <!-- 2 SKILLS -->
 <section class="band rv glow" id="story">
   <div class="wrap">
@@ -282,7 +304,7 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
       <img src="preview/pdf3.webp" alt="PDF: script" width="637" height="900" loading="lazy">
       <img src="preview/pdf4.webp" alt="PDF: voice aur animate" width="637" height="900" loading="lazy">
     </div>
-    <div class="setup"><span>⏱ Setup sirf 10-15 minute</span></div>
+    <div class="setup"><span>⏱ Cartoon reel setup: 10-15 min</span></div>
   </div>
 </section>
 
@@ -382,6 +404,23 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('reels').innerHTML = reels.map(([f, t]) =>
     `<figure class="reel"><video src="reels/${f}.mp4" poster="reels/${f}.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}<figcaption>${esc(t)}</figcaption></figure>`).join('');
 
+  // 19 styles: file in styles/, name, what it suits (order = the guide's order)
+  const styles = [
+    ['stick-figure', 'Stick Figure', '"What if" sawaal, science, comedy'], ['archival-doc', 'Archival Documentary', 'History, true crime, biography'],
+    ['anime', 'Anime', 'Kahani, hype, dramatic reveal'], ['map-reveal', 'Map Reveal', 'Geography, desh, insane facts'],
+    ['painted-history', 'Painted History', 'Yuddh aur purani ladaiyan'], ['pictogram', 'Pictogram', 'Survival rules, darawni videos'],
+    ['doodle-world', 'Doodle World', 'Purane zamane ki zindagi'], ['chibi-history', 'Chibi History', 'Cute characters wali history'],
+    ['ink-anatomy', 'Ink Anatomy', 'Fitness aur body science'], ['city-timelapse', 'City Timelapse', 'Sheher kaise bana, 3D mein'],
+    ['founder-story', 'Founder Story', 'Business aur company ki kahani'], ['flat-vector', 'Flat Vector', 'Science explainer'],
+    ['whiteboard-hand', 'Whiteboard', 'Padhai, business, tips'], ['isometric', 'Isometric World', 'Economy, tech, kaise kaam karta hai'],
+    ['cartoon', 'Cartoon Characters', 'Baat karte characters, stories'], ['comic-book', 'Comic Book', 'Adventure, science, cliffhanger'],
+    ['pixel-quest', 'Pixel Quest', 'Video game jaisi video'], ['stopmotion-paper', 'Paper Stop-Motion', 'Kaagaz ke characters'],
+    ['storybook', 'Storybook', 'Bachchon ki kahaniyan']
+  ];
+  document.getElementById('styleGrid').innerHTML = styles.map(([f, n, d]) =>
+    `<figure class="st"><img src="styles/${f}.webp" alt="${esc(n)} style ka frame" width="640" height="360" loading="lazy"><figcaption><b>${esc(n)}</b><small>${esc(d)}</small></figcaption></figure>`).join('')
+    + '<div class="st more"><b class="g">+42 looks</b><small>Rang aur design badalne ke liye</small></div>';
+
   if (STORY_VIDEO) {
     const f = document.getElementById('storyVid');
     f.innerHTML = `<video src="${esc(STORY_VIDEO)}" poster="preview/story.jpg" muted loop playsinline autoplay preload="metadata"></video>${sndBtn()}`;
@@ -403,6 +442,8 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
     ['pdf', '11-page Workflow PDF', 'Har page ek step. Copy-paste prompts ke saath.', '11 pages', ''],
     ['vid', 'Walkthrough video', 'Setup se final video tak, har click screen pe.', 'Video', ''],
     ['zip', 'Skill file', 'Asli engine. Ek baar upload, har video mein kaam.', 'Ready file', ''],
+    ['pdf', '19 styles ki guide', '249 pages (English). Har style ka look, scenes aur prompts.', 'NAYA', ''],
+    ['zip', 'Starter files', 'Saare prompts, 19 styles ki details aur 42 looks.', 'NAYA', ''],
     ['gift', '12 ready scripts', 'Agli 12 reels ki script ready. Bas paste karo.', 'BONUS', 'gift']
   ];
   document.getElementById('kit').innerHTML = kit.map(([i, h, p, t, c]) =>
@@ -412,17 +453,19 @@ fbq('track','ViewContent',{content_name:'Fumbled Academy course',value:499,curre
   document.getElementById('vsA').innerHTML = vs.map(([k, a]) => `<li><span>${esc(k)}</span><b>${esc(a)}</b></li>`).join('');
   document.getElementById('vsB').innerHTML = vs.map(([k, , b]) => `<li><span>${esc(k)}</span><b>${esc(b)}</b></li>`).join('');
 
-  const inc = ['11-page Workflow PDF + walkthrough video', 'Faceless Shorts Maker skill file', 'Hinglish AI voice setup', 'Title + description templates', 'BONUS: agli 12 reels ki ready scripts', 'Lifetime access'];
+  const inc = ['11-page Workflow PDF + walkthrough video', 'Faceless Shorts Maker skill file', '19 video styles ki guide + starter files', 'Hinglish AI voice setup', 'Title + description templates', 'BONUS: agli 12 reels ki ready scripts', 'Lifetime access'];
   document.getElementById('inc').innerHTML = inc.map(t => `<li>${svg('ok', 20)}${esc(t)}</li>`).join('');
 
   const faqs = [
     ['Chehra dikhana padega?', 'Nahi. Awaaz bhi AI ki hai.'],
-    ['Editing ya coding aani chahiye?', 'Nahi. Sab copy-paste hai, har step video mein dikhaya hai.'],
+    ['Editing ya coding aani chahiye?', 'Nahi. Cartoon reel wala tareeka poora copy-paste hai, har step video mein dikhaya hai. 19 styles mein code AI likhta hai, par terminal mein kuch commands paste karne padte hain.'],
     ['Kya chahiye?', 'Bas laptop (Windows ya Mac) aur internet.'],
-    ['Setup mein kitna time?', '10-15 minute. Uske baad har video ~5 minute.'],
+    ['Setup mein kitna time?', 'Cartoon reel wala tareeka: 10-15 minute, uske baad har video ~5 minute. 19 styles wala hissa advanced hai, usme zyada time lagta hai.'],
+    ['19 styles ready-made hain?', 'Nahi. Har style ki poori guide aur prompts milte hain. AI coding tool se apna chuna hua style ek baar set karna padta hai, phir usi style mein videos banate raho.'],
+    ['19 styles ke liye alag kharcha hai?', 'Haan, ho sakta hai. AI coding tool, AI API aur ElevenLabs voice ka kharcha alag hai, use ke hisaab se. Laptop mein 16 GB RAM ho toh behtar.'],
     ['Phone se ban jayega?', 'Video laptop pe banti hai. Upload phone se kar sakte ho.'],
     ['Topic kaise chunu?', 'Bonus mein agli 12 reels ki ready scripts hain. Wahan se shuru karo.'],
-    ['Course kaise milega?', 'Payment hote hi screen pe link aata hai: PDF, skill file, video.'],
+    ['Course kaise milega?', 'Payment hote hi screen pe link aata hai: PDF, skill file, video aur 19 styles ka folder.'],
     ['Kamai ki guarantee hai?', 'Nahi. Skill tumhe milegi, consistency tumhari.']
   ];
   document.getElementById('faqs').innerHTML = faqs.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join('');
